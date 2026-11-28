@@ -62,6 +62,18 @@ const formattedDate = date.toLocaleDateString('it-IT', {
         </div>
       </header>
 
+      {frontmatter.image?.url && (
+        <figure class="post-cover">
+          <img
+            src={frontmatter.image.url}
+            alt={frontmatter.image.alt ?? ''}
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </figure>
+      )}
+
       <article class="post-body">
         <slot />
       </article>
@@ -225,6 +237,17 @@ const formattedDate = date.toLocaleDateString('it-IT', {
     line-height: 1.75;
     color: var(--color-muted);
     margin-top: 1rem;
+  }
+
+  /* ── Cover ── */
+  .post-cover {
+    margin-top: 3rem;
+  }
+
+  .post-cover img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
   }
 
   /* ── Post body ── */
