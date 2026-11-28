@@ -62,6 +62,18 @@ const formattedDate = date.toLocaleDateString('it-IT', {
         </div>
       </header>
 
+      {frontmatter.image?.url && (
+        <figure class="post-cover">
+          <img
+            src={frontmatter.image.url}
+            alt={frontmatter.image.alt ?? ''}
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </figure>
+      )}
+
       <article class="post-body">
         <slot />
       </article>
@@ -124,10 +136,15 @@ const formattedDate = date.toLocaleDateString('it-IT', {
   }
 
   /* ── Text column — larghezza leggibile, left-aligned ── */
+  /* `ch` dipende dal font-size dell'elemento: tutte le sezioni usano lo
+     stesso (quello del body) così la colonna ha un'unica larghezza.
+     I figli usano rem, quindi non ne risentono. */
   .post-header,
+  .post-cover,
   .post-body,
   .post-footer {
     max-width: 68ch;
+    font-size: 1.125rem;
   }
 
   /* ── Breadcrumb ── */
@@ -227,6 +244,18 @@ const formattedDate = date.toLocaleDateString('it-IT', {
     margin-top: 1rem;
   }
 
+  /* ── Cover ── */
+  .post-cover {
+    margin-top: 3rem;
+  }
+
+  .post-cover img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid var(--color-heading);
+  }
+
   /* ── Post body ── */
   .post-body {
     padding-top: 3rem;
@@ -319,6 +348,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
 
   .post-body :global(img) {
     border-radius: 6px;
+    border: 1px solid var(--color-heading);
     margin: 2rem 0;
   }
 
