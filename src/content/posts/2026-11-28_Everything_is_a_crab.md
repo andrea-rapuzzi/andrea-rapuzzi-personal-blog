@@ -15,7 +15,7 @@ E Instagram, invece di premiare la destrezza del mio pollice nel superare tutti 
 
 Il formato è così diffuso da avermi causato una sorta di PTSD preventiva: potrei trovarmi srotolato su un tappeto rosso per una passerella, una palla da basket in mano per un tiro da tre, o la richiesta impossibile di indicare l'album più significativo dell'ultimo decennio.
 
-Il problema però non è tanto il singolo contenuto, quanto la sensazione che tutto stia diventando una variazione della stessa cosa. Se per anni, **Everything is a remix** è stato quasi un manifesto della cultura digitale in cui niente nasce dal nulla, oggi il remix non è più un punto di partenza, ma una scorciatoia per la massificazione della produzione?
+Il problema però non è tanto il singolo contenuto, quanto la sensazione che tutto stia diventando una variazione della stessa cosa. Se per anni, [**Everything is a remix**](https://www.everythingisaremix.info/) è stato quasi un manifesto della cultura digitale in cui niente nasce dal nulla, oggi il remix non è più un punto di partenza, ma una scorciatoia per la massificazione della produzione?
 
 Si è innescato quello che in ambito naturalistico viene definito crabification o carcinizzazione: il processo evolutivo per cui specie diverse finiscono, in modo indipendente, per sviluppare una forma simile a quella del granchio. Una sorta di convergenza evolutiva che, a guardarla su TikTok e Instagram, sembra aver coinvolto anche i creator.
 
