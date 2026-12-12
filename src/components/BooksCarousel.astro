@@ -80,7 +80,7 @@ const books = [
   }
 
   .books__header {
-    padding: 0 2rem;
+    padding: 0 var(--gutter);
     max-width: var(--max-width);
     margin: 0 auto;
   }
@@ -121,7 +121,7 @@ const books = [
   .books__track {
     display: flex;
     gap: 1.5rem;
-    padding: 0.5rem 2rem 2rem max(2rem, calc((100vw - var(--max-width)) / 2 + 2rem));
+    padding: 0.5rem var(--gutter) 2rem max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter)));
     width: max-content;
     align-items: flex-start;
   }

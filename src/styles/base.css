@@ -9,14 +9,21 @@
 :root {
   --max-width: 800px;
   --section-gap: 5rem;
+  --gutter: 2rem;         /* margine laterale di tutte le pagine */
+}
+
+@media (max-width: 640px) {
+  :root { --gutter: 1.25rem; }
 }
 
 html {
   font-family: var(--font-sans);
-  font-size: 16px;
   background-color: var(--color-bg);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+  /* Mai grassetti o corsivi inventati dal browser: se un peso non è
+     caricato si vede subito invece di essere simulato */
+  font-synthesis: none;
   /* Spazio della scrollbar sempre riservato: con le scrollbar classiche
      (Windows, Linux) tutte le pagine restano centrate allo stesso modo,
      e la galleria può bloccare lo scroll senza far saltare il layout. */
@@ -44,13 +51,3 @@ strong, b { font-weight: 600; }
 
 /* Testo corrente: niente parole orfane a fine paragrafo, margine destro più regolare */
 p, li, blockquote { text-wrap: pretty; }
-
-/* Su mobile la colonna è stretta: la sillabazione (italiano, da lang="it")
-   evita i buchi lasciati dalle parole lunghe */
-@media (max-width: 640px) {
-  p, li, blockquote {
-    hyphens: auto;
-    /* solo parole lunghe, almeno 4 lettere per parte: meno trattini */
-    hyphenate-limit-chars: 10 4 4;
-  }
-}
