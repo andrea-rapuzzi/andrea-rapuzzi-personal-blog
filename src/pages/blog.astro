@@ -87,7 +87,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.tags))].sort();
     display: flex;
     align-items: center;
     gap: 0.375rem;
-    font-size: 0.8125rem;
+    font-size: var(--text-sm);
     color: var(--color-muted);
   }
 
@@ -137,7 +137,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.tags))].sort();
   /* Tags sidebar */
   .blog__tags-heading {
     font-family: var(--font-display);
-    font-size: 2rem;
+    font-size: var(--text-xl);
     font-weight: 400;
     margin-bottom: 1.25rem;
   }
@@ -151,7 +151,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.tags))].sort();
 
   .blog__tag {
     font: inherit;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     text-transform: lowercase;
     color: var(--color-muted);
     background: none;

@@ -2,6 +2,7 @@
 
 import '../styles/fonts';
 import '../styles/tokens.css';
+import '../styles/base.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SocialMeta from '../components/SocialMeta.astro';
 
@@ -29,12 +30,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
       imageAlt={frontmatter.image?.alt}
       type="article"
     />
-    <link rel="preload" href="/Bajern.otf" as="font" type="font/otf" crossorigin="anonymous" />
-    <script is:inline>
-      document.fonts.load('1em Bajern').then(function() {
-        document.documentElement.classList.add('fonts-ready');
-      });
-    </script>
+    <link rel="preload" href="/Bajern.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   </head>
   <body>
     <div class="post-page">
@@ -84,46 +80,6 @@ const formattedDate = date.toLocaleDateString('it-IT', {
   </body>
 </html>
 
-<style is:global>
-  @font-face {
-    font-family: 'Bajern';
-    src: url('/Bajern.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: block;
-  }
-
-  *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  :root {
-    --font-display: Georgia, serif;
-    --font-serif: 'Playfair Display', Georgia, serif;
-    --font-sans: 'Inter', system-ui, sans-serif;
-  }
-
-  html.fonts-ready {
-    --font-display: 'Bajern', Georgia, serif;
-  }
-
-  html {
-    font-family: var(--font-sans);
-    background-color: var(--color-bg);
-    color: var(--color-ink);
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  body { min-height: 100vh; }
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-
-  .breadcrumb__list { list-style: none; }
-</style>
-
 <style>
   /* ── Outer container — allineato al hero ── */
   .post-page {
@@ -142,7 +98,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
   .post-body,
   .post-footer {
     max-width: 68ch;
-    font-size: 1.125rem;
+    font-size: var(--text-md);
   }
 
   /* ── Breadcrumb ── */
@@ -168,7 +124,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
     display: flex;
     align-items: center;
     gap: 0.375rem;
-    font-size: 0.8125rem;
+    font-size: var(--text-sm);
     color: var(--color-muted);
   }
 
@@ -206,7 +162,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
   }
 
   .post-meta__tag {
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: lowercase;
@@ -217,7 +173,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
   }
 
   .post-meta__date {
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     color: var(--color-muted);
     margin-left: 0.25rem;
   }
@@ -225,10 +181,9 @@ const formattedDate = date.toLocaleDateString('it-IT', {
   /* ── Post title ── */
   .post-title {
     font-family: var(--font-display);
-    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-size: var(--text-display);
     font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: 0em;
+    line-height: var(--leading-tight);
     color: var(--color-heading);
     margin-top: 7rem;
     margin-bottom: 0.25rem;
@@ -236,8 +191,8 @@ const formattedDate = date.toLocaleDateString('it-IT', {
 
   .post-description {
     max-width: 52ch;
-    font-size: 1.0625rem;
-    line-height: 1.75;
+    font-size: var(--text-md);
+    line-height: var(--leading-body);
     color: var(--color-muted);
     margin-top: 1rem;
   }
@@ -258,30 +213,30 @@ const formattedDate = date.toLocaleDateString('it-IT', {
   .post-body {
     padding-top: 3rem;
     padding-bottom: 3rem;
-    font-size: 1.125rem;
-    line-height: 1.8;
+    font-size: var(--text-md);
+    line-height: var(--leading-body);
     color: var(--color-ink);
   }
 
   .post-body :global(h2) {
     font-family: var(--font-sans);
-    font-size: 1.375rem;
+    font-size: var(--text-lg);
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--color-heading);
     margin-top: 3rem;
     margin-bottom: 1rem;
-    line-height: 1.3;
+    line-height: var(--leading-snug);
   }
 
   .post-body :global(h3) {
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: var(--text-md);
     font-weight: 600;
     color: var(--color-heading);
     margin-top: 2.25rem;
     margin-bottom: 0.75rem;
-    line-height: 1.4;
+    line-height: var(--leading-snug);
   }
 
   .post-body :global(p) {
@@ -302,7 +257,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
 
   .post-body :global(li) {
     margin-bottom: 0.5rem;
-    line-height: 1.75;
+    line-height: var(--leading-body);
   }
 
   .post-body :global(blockquote) {
@@ -312,7 +267,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
     margin: 2.5rem 0;
     color: var(--color-ink);
     font-style: italic;
-    font-size: 1.125rem;
+    font-size: var(--text-md);
   }
 
   .post-body :global(hr) {
@@ -335,8 +290,8 @@ const formattedDate = date.toLocaleDateString('it-IT', {
     border-radius: 6px;
     overflow-x: auto;
     margin-bottom: 1.625rem;
-    font-size: 0.875rem;
-    line-height: 1.6;
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
   }
 
   .post-body :global(pre code) {
@@ -358,7 +313,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
   }
 
   .post-footer__back {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 500;
     color: var(--color-muted);
     transition: color 0.2s;
