@@ -50,25 +50,23 @@ const {
 
 <style>
   .hero {
-    padding: 7rem 2rem 5rem;
+    padding: 7rem var(--gutter) 5rem;
     max-width: var(--max-width);
     margin: 0 auto;
   }
 
   .hero__name {
     font-family: var(--font-display);
-    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-size: var(--text-display);
     font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: 0em;
+    line-height: var(--leading-tight);
     color: var(--color-heading);
   }
 
   .hero__title {
     font-family: var(--font-sans);
-    font-style: normal;
-    font-size: clamp(0.75rem, 1.4vw, 1rem);
-    font-weight: 700;
+    font-size: var(--text-sm);
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--color-accent);
@@ -77,8 +75,8 @@ const {
 
   .hero__bio {
     max-width: 52ch;
-    font-size: 1.0625rem;
-    line-height: 1.75;
+    font-size: var(--text-md);
+    line-height: var(--leading-body);
     color: var(--color-muted);
     margin-top: 1.75rem;
   }
@@ -99,7 +97,7 @@ const {
   }
 
   .hero__link {
-    font-size: 0.9375rem;
+    font-size: var(--text-sm);
     font-weight: 500;
     transition: opacity 150ms ease, transform 160ms var(--ease-out);
   }
@@ -155,8 +153,8 @@ const {
 
   .hero__deco-time {
     writing-mode: vertical-rl;
-    font-size: 0.6875rem;
-    font-weight: 300;
+    font-size: var(--text-xs);
+    font-weight: 400;
     letter-spacing: 0.2em;
     font-variant-numeric: tabular-nums;
     color: var(--color-teal);

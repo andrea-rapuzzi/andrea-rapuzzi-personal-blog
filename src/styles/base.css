@@ -1,0 +1,53 @@
+/* Stili di base condivisi da tutti i layout. */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --max-width: 800px;
+  --section-gap: 5rem;
+  --gutter: 2rem;         /* margine laterale di tutte le pagine */
+}
+
+@media (max-width: 640px) {
+  :root { --gutter: 1.25rem; }
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  /* Mai grassetti o corsivi inventati dal browser: se un peso non è
+     caricato si vede subito invece di essere simulato */
+  font-synthesis: none;
+  /* Spazio della scrollbar sempre riservato: con le scrollbar classiche
+     (Windows, Linux) tutte le pagine restano centrate allo stesso modo,
+     e la galleria può bloccare lo scroll senza far saltare il layout. */
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body { min-height: 100vh; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, h4, h5, h6 { color: var(--color-heading); }
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+/* Inter 700 non è caricato: il grassetto usa il 600 vero */
+strong, b { font-weight: 600; }
+
+/* Testo corrente: niente parole orfane a fine paragrafo, margine destro più regolare */
+p, li, blockquote { text-wrap: pretty; }

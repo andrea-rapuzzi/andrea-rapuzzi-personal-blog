@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
   .site-footer__inner {
     max-width: var(--max-width, 800px);
     margin: 0 auto;
-    padding: 1.5rem 2rem 2rem;
+    padding: 1.5rem var(--gutter) 2rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -25,7 +25,7 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__link {
-    font-size: 0.8125rem;
+    font-size: var(--text-sm);
     color: var(--color-muted);
     transition: color 0.2s;
   }
@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__copy {
-    font-size: 0.8125rem;
+    font-size: var(--text-sm);
     color: var(--color-muted);
   }
 </style>

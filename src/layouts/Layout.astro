@@ -1,6 +1,7 @@
 ---
 import '../styles/fonts';
 import '../styles/tokens.css';
+import '../styles/base.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SocialMeta from '../components/SocialMeta.astro';
 
@@ -31,12 +32,7 @@ const { title = "Andrea Rapuzzi — CX Lead", description, image, imageAlt, imag
       imageAlt={imageAlt}
       imageWidth={imageWidth}
     />
-    <link rel="preload" href="/Bajern.otf" as="font" type="font/otf" crossorigin="anonymous" />
-    <script is:inline>
-      document.fonts.load('1em Bajern').then(function() {
-        document.documentElement.classList.add('fonts-ready');
-      });
-    </script>
+    <link rel="preload" href="/Bajern.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   </head>
   <body>
     <slot />
@@ -44,63 +40,3 @@ const { title = "Andrea Rapuzzi — CX Lead", description, image, imageAlt, imag
   </body>
 </html>
 
-<style is:global>
-  @font-face {
-    font-family: 'Bajern';
-    src: url('/Bajern.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: block;
-  }
-
-  *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  :root {
-    --font-display: Georgia, serif;
-    --font-serif: 'Playfair Display', Georgia, serif;
-    --font-sans: 'Inter', system-ui, sans-serif;
-    --max-width: 800px;
-    --section-gap: 5rem;
-  }
-
-  html {
-    font-family: var(--font-sans);
-    background-color: var(--color-bg);
-    color: var(--color-ink);
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    scroll-behavior: smooth;
-  }
-
-  body {
-    min-height: 100vh;
-  }
-
-  img {
-    display: block;
-    max-width: 100%;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    color: var(--color-heading);
-  }
-
-  html.fonts-ready {
-    --font-display: 'Bajern', Georgia, serif;
-  }
-
-  h2 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: 0.03em;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-</style>

@@ -59,8 +59,8 @@ const { posts } = Astro.props;
 
   .post-row__date,
   .post-row__tags {
-    font-size: 0.8125rem;
-    line-height: 1.6;
+    font-size: var(--text-xs);
+    line-height: var(--leading-body);
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
   }
@@ -72,9 +72,9 @@ const { posts } = Astro.props;
 
   .post-row__title {
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: var(--text-md);
     font-weight: 500;
-    line-height: 1.5;
+    line-height: var(--leading-snug);
     color: var(--color-heading);
     transition: color 150ms ease;
   }
@@ -89,8 +89,8 @@ const { posts } = Astro.props;
 
   .post-row__excerpt {
     padding-top: 0.5rem;
-    font-size: 0.875rem;
-    line-height: 1.65;
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
     color: var(--color-muted);
     max-width: 60ch;
   }
