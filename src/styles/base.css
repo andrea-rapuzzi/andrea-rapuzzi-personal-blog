@@ -17,6 +17,10 @@ html {
   background-color: var(--color-bg);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+  /* Spazio della scrollbar sempre riservato: con le scrollbar classiche
+     (Windows, Linux) tutte le pagine restano centrate allo stesso modo,
+     e la galleria può bloccare lo scroll senza far saltare il layout. */
+  scrollbar-gutter: stable;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -37,3 +41,16 @@ h2 {
 
 /* Inter 700 non è caricato: il grassetto usa il 600 vero */
 strong, b { font-weight: 600; }
+
+/* Testo corrente: niente parole orfane a fine paragrafo, margine destro più regolare */
+p, li, blockquote { text-wrap: pretty; }
+
+/* Su mobile la colonna è stretta: la sillabazione (italiano, da lang="it")
+   evita i buchi lasciati dalle parole lunghe */
+@media (max-width: 640px) {
+  p, li, blockquote {
+    hyphens: auto;
+    /* solo parole lunghe, almeno 4 lettere per parte: meno trattini */
+    hyphenate-limit-chars: 10 4 4;
+  }
+}
