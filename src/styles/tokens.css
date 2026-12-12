@@ -45,6 +45,7 @@
   --leading-tight: 1.1;   /* display */
   --leading-snug: 1.3;    /* titoli e etichette */
   --leading-body: 1.7;    /* testo lungo */
+  --space-paragraph: 1em; /* tra paragrafi: circa 3/5 di riga, segue la dimensione del testo */
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
