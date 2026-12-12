@@ -10,7 +10,7 @@ tags: ["ai", "work",]
 ---
 
 
-Per anni recruiter e aziende hanno decantato la supremazia dei profili T-shaped, figure mitiche in grado di combinare conoscenze verticali con la capacità di spaziare tra differenti discipline per una migliore visione d’insieme.Un approccio al mondo del lavoro quasi rinascimentale, in cui la somma delle parti supera quella dei singoli fattori. 
+Per anni recruiter e aziende hanno decantato la supremazia dei profili T-shaped, figure mitiche in grado di combinare conoscenze verticali con la capacità di spaziare tra differenti discipline per una migliore visione d’insieme. Un approccio al mondo del lavoro quasi rinascimentale, in cui la somma delle parti supera quella dei singoli fattori. 
 Io stesso, per anni ho snobbato (anche per pigrizia) un approccio verticale alle discipline che compongono digital marketing, passando dallo sviluppo siti web, al CRM e all’identity, per poi approdare alla CRO e Analytics. Un profilo a tutto tondo, che mi aiutasse ad affrontare qualsiasi grana potesse finire nella mia inbox.
 
 Questo mindset poliedrico, come d'altronde tutto oggi giorno, sembra però essere messo in crisi dall’avvento dell’AI che, grazie ai suoi ultimi sviluppi, ha messo nelle tasche di tutti noi dei personalissimi PhD, pronti ad aiutarci in qualsiasi situazione. Le risposte forse non sono ancora perfette, ma garantiscono quell’80% di *almost there* che permette a chiunque di rispondere per le rime senza la necessità di conoscere davvero la materia trattata.
