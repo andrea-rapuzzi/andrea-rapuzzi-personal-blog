@@ -19,6 +19,9 @@ background:radial-gradient(120% 80% at 20% 0%,#c45ac0 0%,#9b2f97 45%,#6d1c6e 100
 canvas{display:block;image-rendering:pixelated;max-width:100%}
 #box{position:absolute;left:4px;right:4px;bottom:4px;min-height:58px;padding:11px 12px;background:#fdfdf6;color:#2a2a3a;border:4px solid #4a6fb5;border-radius:10px;box-shadow:inset 0 0 0 3px #a9c4ee}
 #box[hidden]{display:none}
+/* sblocco: box natalizio, diverso dai dialoghi */
+#box.festa{background:#b3262e;color:#fff6e0;border-color:#e8b64a;box-shadow:inset 0 0 0 3px #2f7a3e}
+#box.festa i{color:#ffd36b}
 #box i{position:absolute;right:10px;bottom:4px;font-style:normal;color:#d8483e;animation:hop .8s steps(2) infinite}
 @keyframes hop{50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -483,6 +486,7 @@ let unlocked=false;
 let last=null,lockUntil=0,muted=false;
 function show(){
  box.hidden=!msg.length;
+ box.classList.toggle('festa',msg.length>0&&SBLOCCO.includes(msg[0]));
  if(msg.length)box.innerHTML=msg[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<i>'+(msg.length>1?'▼':'■')+'</i>';
 }
 function beep(f){if(muted)return;try{const a=beep.a||(beep.a=new AudioContext()),o=a.createOscillator(),v=a.createGain();o.type='square';o.frequency.value=f;v.gain.value=.03;o.connect(v);v.connect(a.destination);o.start();o.stop(a.currentTime+.06)}catch(e){}}
