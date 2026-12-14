@@ -168,10 +168,24 @@ const WALK={
  down:legs(her,walkFront),up:legs(herUp,walkFront),
  side:legs(herSide,["....oppppppPo.....","...oppPo.oPPPo....","..obbo....obbbo...","..ooo......ooo...."])
 };
-const him=mir([
+/* Andrea: senza barba, felpa bianca col cappuccio, pantaloni marroni, controller in mano */
+const him=[...mir([
 ".....o.oo","....ohohh","...ohLLhh","..ohLhhhh","..ohhhhhh","..ohhhhhh","..ohhsshs","..ohsssss",
-"..ohsoees",".osSssees",".oSsBssss","..oBBBBss","...oBBBmm","....ooBBB","..ooCoccc",".oCccocll",
-".oCccoooo",".osSsokgg","..osSogrg","...oopppp","....ppppp","....opppo","....opPPo","....opPPo","....opPPo","...obbbbo","...oooooo"]);
+"..ohsoees",".osSssees",".oSssssss","..ossssss","...ossssm"]),
+"...oCooSSSSooCo...",
+"..oCcccoSSSSocccCo",
+".oCcoccCccCccocCo.",
+".oCcokkkkkkkkocCo.",
+".oSskgkkkkurkksSo.",
+"...okkCccccCkko...",
+"...oCccccccccCo...",
+"....pppppppppp....",
+"....opppoopppo....",
+"....opPPooPPpo....",
+"....opPPooPPpo....",
+"....opPPooPPpo....",
+"...obbbboobbbbo...",
+"...oooooooooooo..."];
 const catSit=[
 "..o.......o.........","..oo.....oo.........","..oko...oko.........","..okfooofko.........","..offdfdffo.........",
 ".offffffffffo.......",".offwefffewfo.......",".ofweefffeewfo......","..offwwkwwffo.......","...offwwwffo....oo..",
@@ -182,7 +196,7 @@ const catZ=[
 ".ofoofffoofffffffffo",".offffkffffffdfffffo",".owwwfffffffffffffdo","..owwwwffffffffffdfo","...oooowwfffffffffo.",
 "......owwwwwwwwwwwo.",".......ooooooooooo.."];
 const HER={o:'#2b1a20',h:'#5e2c22',H:'#8f4a2e',L:'#c0743f',s:'#fbd3ac',S:'#d99c78',k:'#f49a8a',e:'#2b1a20',w:'#ffffff',c:'#d8403c',C:'#9c2630',l:'#f4776a',p:'#4a5a94',P:'#333f6b',b:'#6b3a2e'};
-const HIM={p:'#4a5a94',P:'#333f6b',b:'#6b3a2e',o:'#2a1a14',h:'#5a3420',L:'#8f5a34',s:'#f2c29a',S:'#c98f6e',e:'#1e1a22',B:'#7a4c34',m:'#a8635a',c:'#f4f4ef',C:'#c3c8d2',l:'#ffffff',k:'#23232e',g:'#555a70',r:'#ff5a5a'};
+const HIM={p:'#7a5236',P:'#59391f',b:'#2e2e38',u:'#5aa0ff',o:'#2a1a14',h:'#5a3420',L:'#8f5a34',s:'#f2c29a',S:'#c98f6e',e:'#1e1a22',B:'#7a4c34',m:'#a8635a',c:'#f4f4ef',C:'#c3c8d2',l:'#ffffff',k:'#23232e',g:'#555a70',r:'#ff5a5a'};
 /* Pie: beige a pelo lungo. Apple: a macchie, occhi verdi */
 const PAI={o:'#4a3626',f:'#dcc39c',d:'#b4966c',w:'#f6ead2',k:'#e69a90',e:'#4a3626'};
 const APPLE={o:'#231c1c',f:'#f3f0e8',d:'#4a3a36',g:'#d98a3d',w:'#ffffff',k:'#f29aa6',e:'#2fbf5f'};
