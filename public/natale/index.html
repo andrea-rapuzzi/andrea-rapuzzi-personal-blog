@@ -456,15 +456,15 @@ const DRAW={
   for(const [x,y] of [[1,4],[10,4],[3,0],[8,0]])leaf(x,y,'#1f6b3a','#3f9a5a');
   for(const [x,y] of [[0,-2],[11,-2],[5,-6],[2,-5],[9,-5]])leaf(x,y,'#2f8a4a','#5fbf6f');
   leaf(5,-1,'#3fa35a','#7fd88a');leaf(6,3,'#2a7d45','#4fae6a')},
- armchair(X,Y,w,h){ /* poltrona verde acqua, girata: schienale a sinistra, seduta verso destra */
+ armchair(X,Y,w,h){ /* poltrona verde acqua: schienale a destra (finestra), seduta verso il soggiorno */
   const O='#2f6f66',B='#6fcfbf',HI='#a3e6da',LO='#4fae9f',ST='#55b8a8';
   const puff=(x,y,a,b)=>{r(x+2,y,a-4,b,O);r(x+1,y+1,a-2,b-2,O);r(x,y+2,a,b-4,O);
    r(x+2,y+1,a-4,b-2,B);r(x+1,y+2,a-2,b-4,B);r(x+3,y+1,a-6,2,HI);r(x+2,y+b-3,a-4,2,LO)};
   r(X+3,Y+28,w-4,3,'rgba(50,35,20,.22)');
-  puff(X+8,Y+7,22,18);r(X+11,Y+10,16,2,HI);       /* seduta */
-  puff(X+6,Y,25,10);r(X+9,Y+6,19,1,ST);            /* bracciolo in alto */
-  puff(X+6,Y+20,25,10);r(X+9,Y+26,19,1,ST);        /* bracciolo in basso */
-  puff(X+1,Y+1,10,29);r(X+5,Y+5,1,21,ST)},        /* schienale */
+  puff(X+2,Y+7,22,18);r(X+5,Y+10,16,2,HI);       /* seduta */
+  puff(X+1,Y,25,10);r(X+4,Y+6,19,1,ST);            /* bracciolo in alto */
+  puff(X+1,Y+20,25,10);r(X+4,Y+26,19,1,ST);        /* bracciolo in basso */
+  puff(X+21,Y+1,10,29);r(X+26,Y+5,1,21,ST)},        /* schienale */
  apple(X,Y){shadow(X,Y);spr(spots,X-2,Y-3,false,APPLE);},
  pai(X,Y){ /* palestrina azzurra */
   const oval=(a,b,c)=>{for(let y=-b;y<=b;y++){const w=Math.round(a*Math.sqrt(1-(y/(b+.5))**2));r(X+16-w,Y+7+y,w*2,1,c)}};
