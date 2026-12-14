@@ -387,9 +387,12 @@ const DRAW={
    /* vassoio rosso */
    block(X+42,Y-4,18,9,'#c8303a','#e85058','#8c1c26',O);r(X+45,Y-2,12,4,'#a8222e');r(X+47,Y-1,4,2,'#f6edd6')}
  },
- shoesG(X,Y,w,h){ /* scarpiera verde scuro all'ingresso */
-  const T=['#2f5e44','#41785a','#22452f','#1c3a28','#c9b98a'];block(X,Y-4,w,h+4,T[0],T[1],T[2],'#1a2a20');
-  r(X+1,Y+h/2-2,w-2,1,T[3]);for(const y of [Y+6,Y+h/2+6])r(X+w/2-2,y,4,2,T[4])},
+ shoesG(X,Y,w,h){ /* scarpiera verde scuro all'ingresso: retro al muretto, ante verso il corridoio */
+  const T=['#2f5e44','#41785a','#22452f','#1c3a28','#c9b98a'];
+  r(X-1,Y-2,3,h+4,'rgba(50,35,20,.22)');
+  block(X+2,Y-4,w-2,h+4,T[0],T[1],T[2],'#1a2a20');              /* piano superiore */
+  r(X+2,Y-3,4,h+2,T[2]);r(X+2,Y-3,1,h+2,'#1a2a20');             /* fronte con le ante, a sinistra */
+  r(X+3,Y+h/2-2,3,1,T[3]);for(const y of [Y+h/4-2,Y+h*3/4-2])r(X+3,y,2,4,T[4])},
  shoes(X,Y,w,h){cabinet(X,Y,w,h);for(let j=6;j<h-4;j+=10){r(X+3,Y+j,4,3,'#d8403c');r(X+9,Y+j,4,3,'#d8403c')}},
  tree(){g.save();g.translate(0,-16);drawTree();g.restore()},
  gift(X,Y){block(X+1,Y+1,14,14,'#d8483e','#ff8a78','#a8343c');r(X+7,Y+2,3,12,'#ffd84a');r(X+4,Y-2,4,3,'#ffd84a');r(X+9,Y-2,4,3,'#ffd84a')},
