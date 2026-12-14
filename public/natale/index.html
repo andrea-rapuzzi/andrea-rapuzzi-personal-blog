@@ -470,20 +470,20 @@ function draw(){
 
 }
 const THINGS={
- A:['him',["ANDREA: Buon Natale amore! Faccio l'ultima partita e mi preparo!","SISSI: Ok, ma solo perché è Natale."]],
- g:['fame',["APPLE: MIAOOO!","Apple ti fa gli occhioni, ha tanta fame.","SISSI: È Natale, doppia pappa!"]],
- z:['zzz',["Pie dorme, tutto pelo e sogni, nella palestrina.","Sta sognando una renna fatta di croccantini.","SISSI: Buon Natale, Pie!"]],
- L:['bimbo',["Enrico sta nella sua culla e fa dei gran sorrisoni.","Il regalo più bello quest'anno non si trova sotto l'albero."]],
- T:['albero',["Buon Natale, amore!","Quest'anno è stato davvero super: non potevo chiedere di più.","Così ho pensato a un regalo che non finisca con oggi...","...ma che ti accompagni per tutto l'anno.","Sono 4 regali, uno per stagione. Oggi ricevi il primo!","Un profumo dedicato al Natale e un bouquet natalizio.","A ogni nuova stagione: un'altra fragranza e un altro bouquet.","Per rendere i tuoi giorni un po' più speciali."]]
+ A:['him',["ANDREA: Buon Natale amore! Ti giuro, faccio l'ultima partita e mi preparo!", "SISSI: Ok, ma passi perché è Natale ;*"]],
+ g:['fame',["APPLE: MIAOOO!", "Apple ti fa gli occhioni dolci, si vede che ha tanta fame.", "SISSI: Hai fame salame? Oggi è festa, doppia pappa!"]],
+ z:['zzz',["Pie dorme, tutto pelo e sogni, nella palestrina di Enrico.", "Probabilmente sta sognando una renna fatta di croccantini, oppure un pappagallo.", "SISSI: Buon Natale, Pie! Produci tante Z"]],
+ L:['bimbo',["Enrico è nella sua culla e fa dei gran sorrisoni.", "Il regalo più bello quest'anno non si trova sotto l'albero."]],
+ T:['albero',["Buon Natale, amore!", "Quest'anno è stato davvero incredibile, soprattutto grazie a te <3", "Per questo motivo abbiamo pensato che un regalo solo non bastasse.", "Ti vogliamo fare regali per tutto l'anno!", "Ogni stagione a partire da oggi riceverai dei doni per dimostrarti quanto sei speciale!", "Il primo regalo è un profumo dedicato ad una delle tue stagioni preferite.", "E si abbina perfettamente a questo bouquet natalizio fatto dall'atelier Tokuda.", "Ti amo tantissimo e ci vediamo in primavera <3"]]
 };
-const SBLOCCO="Hai fatto gli auguri a tutti! Ora corri all'albero di Natale.";
+const SBLOCCO=["Pa-ra-pa-pa-pa-paaaaa! Brava amore!", "Hai fatto gli auguri a tutti! Ora corri all'albero di Natale."];
 
-const INTRO="Fai gli auguri a tutta la famiglia per sbloccare il regalo.";
+const INTRO=["Ciao Siss! Controlla cosa combinano tutti i membri della famiglia il giorno di Natale...", "...per scoprire il tuo regalo."];
 let unlocked=false;
 let last=null,lockUntil=0,muted=false;
 function show(){
  box.hidden=!msg.length;
- if(msg.length)box.innerHTML=msg[0]+'<i>'+(msg.length>1?'▼':'■')+'</i>';
+ if(msg.length)box.innerHTML=msg[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<i>'+(msg.length>1?'▼':'■')+'</i>';
 }
 function beep(f){if(muted)return;try{const a=beep.a||(beep.a=new AudioContext()),o=a.createOscillator(),v=a.createGain();o.type='square';o.frequency.value=f;v.gain.value=.03;o.connect(v);v.connect(a.destination);o.start();o.stop(a.currentTime+.06)}catch(e){}}
 function move(dx,dy){
@@ -502,7 +502,7 @@ function act(){
  const now=performance.now();
  if(msg.length){beep(660);msg.shift();
   if(!msg.length){
-   if(found.size===4&&!unlocked){unlocked=true;msg=[SBLOCCO];beep(990)}
+   if(found.size===4&&!unlocked){unlocked=true;msg=[...SBLOCCO];beep(990)}
    else lockUntil=now+700;
   }
   show();return}
@@ -521,7 +521,7 @@ document.querySelectorAll('[data-k]').forEach(b=>{const d=b.dataset.k.split(',')
 document.getElementById('a').onclick=act;
 box.onclick=()=>{if(msg.length)act()};
 document.getElementById('bb').onclick=()=>{if(msg.length)act()};
-document.getElementById('start').onclick=()=>{if(!msg.length){msg=[INTRO];show()}};
+document.getElementById('start').onclick=()=>{if(!msg.length){msg=[...INTRO];show()}};
 document.getElementById('sel').onclick=()=>{muted=!muted;beep(520)};
 addEventListener('keydown',e=>{
  const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
@@ -533,7 +533,7 @@ addEventListener('blur',stop);
 setInterval(()=>{t++;draw()},500);
 requestAnimationFrame(loop);
 addEventListener('resize',()=>{fit();draw()});
-msg=[INTRO];
+msg=[...INTRO];
 fit();draw();show();
 </script>
 </body>
