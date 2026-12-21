@@ -1,0 +1,522 @@
+---
+// /2026: una foto al giorno, tutte e 365 in una schermata.
+// Le immagini si preparano con `npm run anno -- <cartella>` (vedi scripts/anno.mjs).
+import '../styles/fonts';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import SocialMeta from '../components/SocialMeta.astro';
+import anno from '../data/anno-2026.json';
+
+const DAYS = 365;
+const base = `/${anno.year}`;
+const v = `?v=${anno.version}`;
+const sprite = { avif: `${base}/griglia.avif${v}`, webp: `${base}/griglia.webp${v}` };
+const byDay = new Map(anno.days.map((d) => [d.d, d]));
+
+// Posizione di ogni giorno nello sprite, in percentuale (background-position)
+const pos = (d: number) => {
+  const i = d - 1;
+  const x = (i % anno.cols) / (anno.cols - 1);
+  const y = Math.floor(i / anno.cols) / (anno.rows - 1);
+  return `--x:${(x * 100).toFixed(3)}%;--y:${(y * 100).toFixed(3)}%`;
+};
+
+const cells = Array.from({ length: DAYS }, (_, i) => i + 1);
+const title = 'Duemilaventisei: un anno in 365 foto — Andrea Rapuzzi';
+const description = 'Una foto per ogni giorno del 2026, tutte in una schermata.';
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1e1d4a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <SocialMeta title={title} description={description} />
+    <link rel="preload" href="/Bajern.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <!-- type="image/avif": i browser che non lo leggono saltano il preload -->
+    <link rel="preload" href={sprite.avif} as="image" type="image/avif" fetchpriority="high" />
+  </head>
+  <body style={`--sprite: url(${sprite.webp}); --sprite-set: image-set(url(${sprite.avif}) type("image/avif"), url(${sprite.webp}) type("image/webp")); --sc: ${anno.cols * 100}%; --sr: ${anno.rows * 100}%`}>
+    <main class="anno">
+      <header class="anno__head">
+        <a class="anno__back" href="/">← Andrea Rapuzzi</a>
+        <h1 class="anno__title">Duemilaventisei</h1>
+        <p class="anno__lead">
+          Un giorno, una foto.{' '}
+          <span class="only-touch">Passa il dito sulla griglia.</span>
+          <span class="only-hover">Passa il mouse sulla griglia.</span>
+        </p>
+      </header>
+
+      <div class="anno__stage" id="stage">
+        <div
+          class="griglia"
+          id="griglia"
+          tabindex="0"
+          role="application"
+          aria-label="Griglia dei 365 giorni del 2026. Usa le frecce per scorrere i giorni."
+          aria-describedby="annuncio"
+        >
+          {cells.map((d) => {
+            const day = byDay.get(d);
+            return day
+              ? <i style={pos(d)} />
+              : <i class="vuoto" />;
+          })}
+        </div>
+      </div>
+
+      <footer class="anno__foot">
+        <span>{anno.days.length} giorni su {DAYS}</span>
+        <a href="/privacy">Privacy</a>
+      </footer>
+    </main>
+
+    <figure class="cartolina" id="cartolina" aria-hidden="true">
+      <div class="cartolina__foto">
+        <img alt="" decoding="async" />
+      </div>
+      <figcaption>
+        <span class="cartolina__data"></span>
+        <span class="cartolina__testo"></span>
+      </figcaption>
+      <span class="cartolina__timbro"></span>
+    </figure>
+
+    <p class="sr-only" id="annuncio" aria-live="polite"></p>
+
+    <script id="anno-data" type="application/json" set:html={JSON.stringify({
+      year: anno.year, base, v, days: anno.days.map((d) => [d.d, d.w, d.h, d.c ?? '']),
+    })} />
+  </body>
+</html>
+
+<style>
+  html, body { height: 100%; }
+  html { scrollbar-gutter: auto; background: var(--color-bg); }
+  body { overflow: hidden; }
+
+  .anno {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding:
+      max(0.75rem, env(safe-area-inset-top))
+      max(0.75rem, env(safe-area-inset-right))
+      max(0.5rem, env(safe-area-inset-bottom))
+      max(0.75rem, env(safe-area-inset-left));
+    gap: 0.75rem;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .anno__head {
+    display: grid;
+    gap: 0.25rem;
+    text-align: center;
+    flex: none;
+  }
+
+  .anno__back {
+    justify-self: start;
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    transition: color 0.2s;
+  }
+  .anno__back:hover { color: var(--color-ink); }
+
+  .anno__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    line-height: var(--leading-tight);
+    letter-spacing: 0.02em;
+  }
+
+  .anno__lead {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .only-hover { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .only-hover { display: inline; }
+    .only-touch { display: none; }
+  }
+
+  .anno__stage {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  /* --cols e --cell li calcola lo script per riempire lo spazio:
+     questi sono i valori di riserva senza JavaScript. */
+  .griglia {
+    --cols: 15;
+    --gap: 2px;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), var(--cell, 1fr));
+    gap: var(--gap);
+    width: var(--w, 100%);
+    touch-action: none;
+    outline: none;
+    cursor: crosshair;
+  }
+  @media (min-aspect-ratio: 1/1) { .griglia { --cols: 25; } }
+
+  .griglia i {
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background-color: var(--color-surface);
+    background-image: var(--sprite);
+    background-size: var(--sc) var(--sr);
+    background-position: var(--x) var(--y);
+    transition: transform 160ms var(--ease-out), filter 160ms var(--ease-out);
+  }
+
+  .griglia i.vuoto {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+
+  /* Mentre si esplora, il resto della griglia si abbassa di tono */
+  .griglia.attiva i { filter: brightness(0.55) saturate(0.7); }
+  .griglia.attiva i.on {
+    filter: none;
+    transform: scale(1.5);
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 2px var(--color-pop), 0 4px 12px oklch(0% 0 0 / 0.5);
+  }
+  .griglia:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; border-radius: 4px; }
+
+  .anno__foot {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .anno__foot a:hover { color: var(--color-ink); }
+
+  /* ── Cartolina ── */
+  .cartolina {
+    --w: clamp(150px, 46vw, 300px);
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: var(--w);
+    padding: 7px 7px 0;
+    background: oklch(0.97 0.012 85);
+    color: oklch(0.3 0.06 276);
+    border-radius: 3px;
+    box-shadow: 0 1px 2px oklch(0% 0 0 / 0.3), 0 18px 40px oklch(0% 0 0 / 0.45);
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(var(--px, 0), var(--py, 0), 0) rotate(var(--rot, 0deg)) scale(0.94);
+    transform-origin: var(--ox, 50%) var(--oy, 100%);
+    transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out), visibility 0s 140ms;
+  }
+  .cartolina.visibile {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(var(--px, 0), var(--py, 0), 0) rotate(var(--rot, 0deg));
+    /* Mentre segue il dito niente transizione sulla posizione: deve stargli attaccata */
+    transition: opacity 140ms var(--ease-out), transform 0s, visibility 0s;
+  }
+  .cartolina.entra {
+    transition: opacity 140ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s;
+  }
+  @media (min-width: 900px) { .cartolina { --w: 320px; } }
+
+  .cartolina__foto {
+    position: relative;
+    aspect-ratio: var(--ar, 1);
+    overflow: hidden;
+    border-radius: 1px;
+    /* Prima che arrivi la foto vera, la miniatura dello sprite allargata */
+    background-image: var(--sprite);
+    background-size: var(--sc) var(--sr);
+    background-position: var(--x) var(--y);
+  }
+  .cartolina__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 180ms var(--ease-out);
+  }
+  .cartolina__foto img.pronta { opacity: 1; }
+
+  .cartolina figcaption {
+    display: grid;
+    gap: 1px;
+    padding: 7px 2px 9px;
+    min-height: 2.6rem;
+  }
+  .cartolina__data {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .cartolina__testo {
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+  .cartolina__testo:empty { display: none; }
+
+  .cartolina__timbro {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+    color: oklch(0.55 0.14 25);
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    padding: 1px 4px;
+    transform: rotate(-6deg);
+    opacity: 0.8;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* AVIF dove si può (un terzo più leggero), altrimenti WebP.
+     Dentro @supports: un var() non valido non ricadrebbe sul WebP. */
+  @supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+    .griglia i, .cartolina__foto { background-image: var(--sprite-set); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .griglia i { transition: none; }
+    .griglia.attiva i.on { transform: none; }
+  }
+</style>
+
+<script>
+  type Day = [d: number, w: number, h: number, caption: string];
+  const data = JSON.parse(document.getElementById('anno-data')!.textContent!) as {
+    year: number; base: string; v: string; days: Day[];
+  };
+  const DAYS = 365;
+  const info = new Map<number, Day>(data.days.map((d) => [d[0], d]));
+
+  const stage = document.getElementById('stage')!;
+  const grid = document.getElementById('griglia')!;
+  const cells = [...grid.children] as HTMLElement[];
+  const card = document.getElementById('cartolina')!;
+  const photo = card.querySelector<HTMLElement>('.cartolina__foto')!;
+  const img = card.querySelector('img')!;
+  const dateEl = card.querySelector<HTMLElement>('.cartolina__data')!;
+  const textEl = card.querySelector<HTMLElement>('.cartolina__testo')!;
+  const stamp = card.querySelector<HTMLElement>('.cartolina__timbro')!;
+  const live = document.getElementById('annuncio')!;
+
+  const fmt = new Intl.DateTimeFormat('it-IT', { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const dateOf = (d: number) => new Date(Date.UTC(data.year, 0, d));
+  const pad = (d: number) => String(d).padStart(3, '0');
+
+  // ── Layout: quante colonne riempiono meglio lo spazio disponibile ──
+  let cols = 15;
+  let geo = { left: 0, top: 0, step: 0, cell: 0 };
+  const GAP = 2;
+
+  function layout() {
+    const W = stage.clientWidth;
+    const H = stage.clientHeight;
+    let best = { cols: 15, cell: 0 };
+    for (let c = 8; c <= 40; c++) {
+      const r = Math.ceil(DAYS / c);
+      const cell = Math.floor(Math.min((W - GAP * (c - 1)) / c, (H - GAP * (r - 1)) / r));
+      if (cell > best.cell) best = { cols: c, cell };
+    }
+    cols = best.cols;
+    grid.style.setProperty('--cols', String(cols));
+    grid.style.setProperty('--cell', `${best.cell}px`);
+    grid.style.setProperty('--w', `${best.cell * cols + GAP * (cols - 1)}px`);
+    measure();
+  }
+
+  function measure() {
+    const r = grid.getBoundingClientRect();
+    const cell = cells[0].getBoundingClientRect().width;
+    geo = { left: r.left, top: r.top, step: cell + GAP, cell };
+  }
+
+  // Dalla posizione del dito al giorno, senza chiedere al DOM a ogni movimento
+  function dayAt(x: number, y: number) {
+    const c = Math.floor((x - geo.left) / geo.step);
+    const r = Math.floor((y - geo.top) / geo.step);
+    if (c < 0 || c >= cols || r < 0) return 0;
+    const d = r * cols + c + 1;
+    return d <= DAYS ? d : 0;
+  }
+
+  // ── Caricamento delle cartoline: solo dove ti fermi ──
+  // Scorrendo veloce con il dito si attraversano decine di giorni al secondo:
+  // si scarica la foto solo se resti su un giorno per un attimo.
+  const DWELL = 70;
+  const cache = new Map<number, HTMLImageElement>();
+  const pending = new Set<number>();
+  let timer = 0;
+
+  function load(d: number) {
+    if (cache.has(d) || pending.has(d)) return;
+    pending.add(d);
+    const im = new Image();
+    im.decoding = 'async';
+    im.src = `${data.base}/f/${pad(d)}.webp${data.v}`;
+    im.decode().then(() => {
+      cache.set(d, im);
+      if (d === current) show(d);
+    }).catch(() => {}).finally(() => pending.delete(d));
+  }
+
+  // ── Stato ──
+  let current = 0;
+  let pinned = false;
+
+  function select(d: number) {
+    if (d === current) return;
+    cells[current - 1]?.classList.remove('on');
+    current = d;
+    if (!d) return hide();
+    cells[d - 1].classList.add('on');
+    grid.classList.add('attiva');
+
+    const day = info.get(d);
+    const when = fmt.format(dateOf(d));
+    live.textContent = day ? `${when}${day[3] ? ', ' + day[3] : ''}` : `${when}, nessuna foto`;
+    if (!day) { card.classList.remove('visibile'); return; }
+
+    const cell = cells[d - 1];
+    photo.style.setProperty('--x', cell.style.getPropertyValue('--x'));
+    photo.style.setProperty('--y', cell.style.getPropertyValue('--y'));
+    photo.style.setProperty('--ar', `${day[1]} / ${day[2]}`);
+    dateEl.textContent = when;
+    textEl.textContent = day[3];
+    stamp.textContent = pad(d);
+    // Ogni cartolina ha la sua inclinazione, sempre la stessa per quel giorno
+    card.style.setProperty('--rot', `${(((d * 37) % 7) - 3) * 0.6}deg`);
+
+    img.classList.remove('pronta');
+    if (cache.has(d)) show(d);
+    else {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => load(d), DWELL);
+    }
+  }
+
+  function show(d: number) {
+    img.src = cache.get(d)!.src;
+    img.classList.add('pronta');
+  }
+
+  function hide() {
+    clearTimeout(timer);
+    cells[current - 1]?.classList.remove('on');
+    current = 0;
+    pinned = false;
+    grid.classList.remove('attiva');
+    card.classList.remove('visibile', 'entra');
+  }
+
+  // ── Posizione della cartolina ──
+  // Al dito: sopra il punto toccato, perché il dito copre quello che c'è sotto.
+  // Al mouse: in alto a destra del cursore. Sempre dentro lo schermo.
+  function place(x: number, y: number, touch: boolean) {
+    if (!card.classList.contains('visibile') && info.has(current)) {
+      card.classList.add('visibile', 'entra');
+      setTimeout(() => card.classList.remove('entra'), 180);
+    }
+    const w = card.offsetWidth;
+    const h = card.offsetHeight;
+    const vw = innerWidth;
+    const vh = innerHeight;
+    const m = 8;
+    let px: number, py: number;
+    if (touch) {
+      px = x - w / 2;
+      py = y - h - 48;
+      if (py < m) py = y + 48;           // troppo in alto: sotto il dito
+    } else {
+      px = x + 24;
+      py = y - h - 16;
+      if (px + w > vw - m) px = x - w - 24;
+      if (py < m) py = y + 24;
+    }
+    px = Math.min(Math.max(px, m), vw - w - m);
+    py = Math.min(Math.max(py, m), vh - h - m);
+    card.style.setProperty('--px', `${px}px`);
+    card.style.setProperty('--py', `${py}px`);
+    card.style.setProperty('--ox', `${x - px}px`);
+    card.style.setProperty('--oy', `${y - py}px`);
+  }
+
+  let frame = 0;
+  let last = { x: 0, y: 0, touch: false };
+  function track(e: PointerEvent) {
+    last = { x: e.clientX, y: e.clientY, touch: e.pointerType !== 'mouse' };
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const d = dayAt(last.x, last.y);
+      if (!d) { if (!last.touch) hide(); return; }
+      select(d);
+      if (info.has(d)) place(last.x, last.y, last.touch);
+    });
+  }
+
+  grid.addEventListener('pointerdown', (e) => {
+    measure();
+    pinned = false;
+    track(e);
+  });
+  grid.addEventListener('pointermove', track);
+  grid.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') hide();
+  });
+  // Col dito, quando lo alzi la cartolina resta lì: la guardi con calma.
+  grid.addEventListener('pointerup', (e) => {
+    if (e.pointerType !== 'mouse') pinned = true;
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (pinned && !grid.contains(e.target as Node)) hide();
+  });
+
+  // ── Tastiera ──
+  grid.addEventListener('keydown', (e) => {
+    const moves: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols, Home: -DAYS, End: DAYS };
+    if (e.key === 'Escape') return hide();
+    if (!(e.key in moves)) return;
+    e.preventDefault();
+    const d = Math.min(Math.max((current || 1) + (current ? moves[e.key] : 0), 1), DAYS);
+    select(d);
+    const r = cells[d - 1].getBoundingClientRect();
+    if (info.has(d)) place(r.left + r.width / 2, r.top, true);
+  });
+  grid.addEventListener('blur', hide);
+
+  layout();
+  new ResizeObserver(layout).observe(stage);
+  addEventListener('scroll', measure, { passive: true });
+</script>
