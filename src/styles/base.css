@@ -19,6 +19,13 @@
 html {
   font-family: var(--font-sans);
   background-color: var(--color-bg);
+  /* Grana da carta stampata, dietro ai contenuti: non tocca testo e immagini.
+     È lo sfondo della pagina e non un livello fisso sopra: scorre senza costi
+     e non interferisce con il colore delle barre di Safari su iPhone.
+     PNG 256px a metà misura: un puntino = un pixel sugli schermi retina.
+     Intensità: è l'alpha dentro al PNG. */
+  background-image: url('../assets/texture/grain.png');
+  background-size: 128px 128px;
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   /* Mai grassetti o corsivi inventati dal browser: se un peso non è
@@ -51,3 +58,8 @@ strong, b { font-weight: 600; }
 
 /* Testo corrente: niente parole orfane a fine paragrafo, margine destro più regolare */
 p, li, blockquote { text-wrap: pretty; }
+
+/* Chi chiede più contrasto o stampa vede lo sfondo liscio */
+@media (prefers-contrast: more), print {
+  html { background-image: none; }
+}
