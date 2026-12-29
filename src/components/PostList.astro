@@ -9,12 +9,16 @@ export interface PostItem {
 
 interface Props {
   posts: PostItem[];
+  /** Mostra i tag accanto a ogni articolo: utili nel blog, dove si filtra per tag */
+  showTags?: boolean;
+  /** Sottotitoli sempre visibili, invece che solo all'hover */
+  showExcerpts?: boolean;
 }
 
-const { posts } = Astro.props;
+const { posts, showTags = true, showExcerpts = false } = Astro.props;
 ---
 
-<ul class="post-list">
+<ul class:list={["post-list", { "post-list--open": showExcerpts }]}>
   {posts.map((post) => (
     <li class="post-row" data-tags={post.tags.join(',')}>
       <a href={post.url} class="post-row__link">
@@ -27,7 +31,7 @@ const { posts } = Astro.props;
             </div>
           )}
         </div>
-        <span class="post-row__tags">{post.tags.join(' · ')}</span>
+        {showTags && <span class="post-row__tags">{post.tags.join(' · ')}</span>}
       </a>
     </li>
   ))}
@@ -102,7 +106,7 @@ const { posts } = Astro.props;
 
   /* Dettagli nascosti solo dove esiste l'hover; su touch restano visibili */
   @media (hover: hover) {
-    .post-row__more {
+    .post-list:not(.post-list--open) .post-row__more {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
@@ -114,8 +118,8 @@ const { posts } = Astro.props;
       min-height: 0;
     }
 
-    .post-row__link:hover .post-row__more,
-    .post-row__link:focus-visible .post-row__more {
+    .post-list .post-row__link:hover .post-row__more,
+    .post-list .post-row__link:focus-visible .post-row__more {
       grid-template-rows: 1fr;
       opacity: 1;
     }

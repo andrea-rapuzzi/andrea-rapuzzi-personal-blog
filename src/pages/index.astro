@@ -2,16 +2,20 @@
 import Layout from '../layouts/Layout.astro';
 import HeroSection from '../components/HeroSection.astro';
 import ArticlesGrid from '../components/ArticlesGrid.astro';
+import ProjectsTeaser from '../components/ProjectsTeaser.astro';
+import Gallery from '../components/Gallery.astro';
 import BooksCarousel from '../components/BooksCarousel.astro';
 ---
 
-<Layout title="Andrea Rapuzzi — CX Lead @Nestlé Waters">
+<Layout title="Andrea Rapuzzi — Consumer Experience Manager @Nestlé Waters">
   <main>
     <HeroSection
       topPadding="11.5rem"
       secondaryCta={{ label: "Side project", href: "/portfolio" }}
     />
     <ArticlesGrid />
+    <ProjectsTeaser />
     <BooksCarousel />
   </main>
+  <Gallery />
 </Layout>
