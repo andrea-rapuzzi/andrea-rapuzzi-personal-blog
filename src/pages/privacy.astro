@@ -21,7 +21,7 @@ const updated = new Date('2026-12-11').toLocaleDateString('it-IT', {
           <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Privacy</li>
         </ol>
       </nav>
-      <div>
+      <div class="page-hero__text">
         <h1 class="legal__title">Privacy</h1>
         <p class="legal__lead">La versione breve: questo sito non usa cookie, non ti traccia e non vende nulla di te.</p>
         <p class="legal__date">Ultimo aggiornamento: <time datetime="2026-12-11">{updated}</time></p>
@@ -163,6 +163,7 @@ const updated = new Date('2026-12-11').toLocaleDateString('it-IT', {
   }
 
   @media (max-width: 640px) {
-    .legal__title { margin-top: 2.5rem; }
+    .legal__header { row-gap: 2.5rem; }
+    .legal__title { margin-top: 0; }
   }
 </style>

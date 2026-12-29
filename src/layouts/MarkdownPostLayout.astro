@@ -45,7 +45,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
             </ol>
           </nav>
 
-          <div>
+          <div class="page-hero__text">
             <h1 class="post-title">{frontmatter.title}</h1>
             {frontmatter.description && (
               <p class="post-description">{frontmatter.description}</p>
@@ -332,8 +332,12 @@ const formattedDate = date.toLocaleDateString('it-IT', {
   }
 
   @media (max-width: 640px) {
+    .post-hero {
+      row-gap: 2.5rem;
+    }
+
     .post-title {
-      margin-top: 2.5rem;
+      margin-top: 0;
     }
 
     .breadcrumb__item--current {

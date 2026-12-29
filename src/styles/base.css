@@ -55,11 +55,15 @@ p, li, blockquote { text-wrap: pretty; }
 /* Apertura di pagina, uguale in tutti i template. Su mobile riempie quasi tutto
    lo schermo come un biglietto da visita: breadcrumb in alto, testo in basso,
    e sotto spunta l'inizio del contenuto (--hero-peek).
+   - --hero-text: spazio riservato dal titolo in giù, uguale ovunque: così tutti
+     i titoli stanno alla stessa altezza passando da una pagina all'altra.
+     Ci stanno descrizioni di massimo 3 righe (con ruolo e bottoni in home).
    - svh: altezza con le barre di Safari aperte, così non salta scorrendo.
    - min-height: un testo lungo allunga l'apertura invece di uscirne. */
 @media (max-width: 640px) {
   .page-hero {
     --hero-peek: 4.5rem;
+    --hero-text: 18rem;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -68,6 +72,7 @@ p, li, blockquote { text-wrap: pretty; }
   }
 
   .page-hero > * { width: 100%; }
+  .page-hero__text { min-height: var(--hero-text); }
   /* La breadcrumb resta in alto; in home non c'è e il testo sta in basso */
   .page-hero > :first-child:not(.hero) { margin-bottom: auto; }
 }
