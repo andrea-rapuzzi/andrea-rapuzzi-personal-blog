@@ -6,6 +6,8 @@ export interface Project {
   description: string;
   /** Una o due righe, per la card */
   summary: string;
+  /** Una riga breve, per la card compatta in home */
+  tagline?: string;
   /** Card larga in apertura */
   featured?: boolean;
   /** Link esterno: se presente, la card mostra la CTA */
@@ -29,6 +31,7 @@ export const projects: Project[] = [
       "Progetto open source per aiutare i neo-genitori a risolvere un'esigenza molto concreta: tenere traccia dell'alimentazione e della crescita nei primi giorni di vita di un neonato.",
     summary:
       "Progetto open source per aiutare i neo-genitori a risolvere un'esigenza molto concreta: tenere traccia dell'alimentazione e della crescita nei primi giorni di vita di un neonato.",
+    tagline: "App open source per seguire i primi giorni di vita di un neonato.",
     cta: { label: "Link", href: "https://github.com/andrea-rapuzzi/handle-with-care" },
     hue: 300,
   },
@@ -40,6 +43,7 @@ export const projects: Project[] = [
       "Architettura visiva, layout e typesetting per una ricerca sulle gang giovanili nei media. Dare una forma leggibile a contenuti che leggeri non sono.",
     summary:
       "Architettura visiva, layout e typesetting per una ricerca sulle gang giovanili nei media. Dare una forma leggibile a contenuti che leggeri non sono.",
+    tagline: "Layout e typesetting di una ricerca sulle gang giovanili nei media.",
     cta: { label: "Leggi il report", href: "https://minotauro.it/wp-content/uploads/2025/05/Gang-giovanili-report.pdf" },
     hue: 25,
   },
@@ -51,6 +55,7 @@ export const projects: Project[] = [
       "Un'identità visiva rinnovata dopo l'acquisizione da parte di Merottofiori. Logo, declinazioni e tipografia, sviluppati e rifiniti insieme al cliente.",
     summary:
       "Un'identità visiva rinnovata dopo l'acquisizione da parte di Merottofiori. Logo, declinazioni e tipografia, sviluppati e rifiniti insieme al cliente.",
+    tagline: "Un'identità visiva rinnovata, dal logo alla tipografia.",
     cta: { label: "Scopri di più", href: "https://www.anfossi1941.it/" },
     hue: 85,
   },

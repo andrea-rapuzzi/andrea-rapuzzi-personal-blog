@@ -4,11 +4,18 @@ import type { Project } from '../data/portfolio';
 
 interface Props {
   project: Project;
+  /** Riga con pila piccola accanto al testo: porta alla card nel portfolio */
+  compact?: boolean;
 }
 
-const { project } = Astro.props;
-const Tag = project.detail ? 'a' : 'article';
-const href = project.detail ? `/portfolio/${project.slug}` : undefined;
+const { project, compact = false } = Astro.props;
+const Tag = compact || project.detail ? 'a' : 'article';
+const Heading = compact ? 'h3' : 'h2';
+const href = compact
+  ? `/portfolio#${project.slug}`
+  : project.detail
+    ? `/portfolio/${project.slug}`
+    : undefined;
 
 // Carica in automatico le immagini di src/assets/portfolio/<slug>/
 const modules = import.meta.glob<{ default: ImageMetadata }>(
@@ -22,7 +29,7 @@ const images = Object.entries(modules)
   .map(([, mod]) => mod.default);
 
 // Versioni grandi per la galleria, dalla più in alto della pila in giù
-const gallery = project.detail
+const gallery = compact || project.detail
   ? []
   : await Promise.all(
       [...images].reverse().map(async (img) => {
@@ -46,12 +53,12 @@ const stackProps = gallery.length
 const layers: (ImageMetadata | null)[] = images.length ? images : [null, null, null];
 ---
 
-<Tag id={project.slug} href={href} class:list={["card", { "card--featured": project.featured, "card--link": project.detail, "card--gallery": gallery.length > 0 }]} data-card {...galleryProps} style={`--hue: ${project.hue}`}>
+<Tag id={compact ? undefined : project.slug} href={href} class:list={["card", { "card--compact": compact, "card--featured": project.featured && !compact, "card--link": project.detail, "card--gallery": gallery.length > 0 }]} data-card {...galleryProps} style={`--hue: ${project.hue}`}>
   <div class="card__stack" {...stackProps}>
     {layers.map((img, i) => (
       <div class="card__layer" aria-hidden="true" style={`--i: ${i}; --n: ${layers.length}`}>
         {img ? (
-          <Image src={img} alt="" width={640} class="card__img" loading="lazy" />
+          <Image src={img} alt="" width={compact ? 320 : 640} class="card__img" loading="lazy" />
         ) : (
           <div class="card__placeholder"></div>
         )}
@@ -62,11 +69,11 @@ const layers: (ImageMetadata | null)[] = images.length ? images : [null, null, n
   <div class="card__body">
     <p class="card__category">{project.category}</p>
     <div class="card__title-row">
-      <h2 class="card__title">{project.title}</h2>
-      {project.detail && <span class="card__arrow" aria-hidden="true">→</span>}
+      <Heading class="card__title">{project.title}{compact && <span class="card__inline-arrow" aria-hidden="true">→</span>}</Heading>
+      {project.detail && !compact && <span class="card__arrow" aria-hidden="true">→</span>}
     </div>
-    <p class="card__desc">{project.summary}</p>
-    {project.cta && !project.detail && (
+    <p class="card__desc">{compact ? (project.tagline ?? project.summary) : project.summary}</p>
+    {project.cta && !project.detail && !compact && (
       <a href={project.cta.href} class="card__cta" aria-label={`${project.cta.label}: ${project.title}`}>
         {project.cta.label}
       </a>
@@ -313,6 +320,80 @@ const layers: (ImageMetadata | null)[] = images.length ? images : [null, null, n
   @media (hover: none) {
     .card.is-open .card__layer {
       transform: var(--fan);
+    }
+  }
+
+  /* ── Versione compatta (home): pila piccola a sinistra, testo a destra ── */
+  .card--compact {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+  }
+
+  .card--compact .card__stack {
+    flex: none;
+    width: 5.5rem;
+    margin: 0 0.75rem;
+    aspect-ratio: 1;
+  }
+
+  .card--compact .card__layer {
+    /* passo più ampio: i fogli piccoli devono spuntare di più */
+    --fan: translate(calc(var(--off) * 24%), calc(var(--off) * -2px))
+      rotate(calc(var(--off) * 7deg)) scale(0.92);
+    transform: translate(calc(var(--off) * 6px), calc(var(--off) * -2px))
+      rotate(calc(var(--off) * 4deg));
+  }
+
+  .card--compact .card__img,
+  .card--compact .card__placeholder {
+    border-radius: 3px;
+    box-shadow: 0 2px 8px oklch(0% 0 0 / 0.35);
+  }
+
+  .card--compact .card__category {
+    color: var(--color-muted);
+  }
+
+  .card--compact .card__title {
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: var(--leading-snug);
+  }
+
+  .card--compact .card__desc {
+    margin-top: 0.25rem;
+    font-size: var(--text-sm);
+  }
+
+  /* Come nella lista degli articoli: va a capo insieme all'ultima parola */
+  .card__inline-arrow {
+    position: relative;
+    left: 0;
+    padding-left: 0.5rem;
+    color: var(--color-accent);
+  }
+
+  @media (hover: hover) {
+    .card__inline-arrow {
+      left: -6px;
+      opacity: 0;
+      transition: opacity 200ms var(--ease-out), left 200ms var(--ease-out);
+    }
+
+    .card:hover .card__inline-arrow,
+    .card:focus-visible .card__inline-arrow {
+      left: 0;
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .card--compact {
+      gap: 1rem;
     }
   }
 

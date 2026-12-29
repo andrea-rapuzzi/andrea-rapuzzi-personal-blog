@@ -1,22 +1,7 @@
 ---
-import { Image } from 'astro:assets';
+import ProjectCard from './ProjectCard.astro';
 import SectionHeader from './SectionHeader.astro';
 import { projects } from '../data/portfolio';
-
-const modules = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/portfolio/**/*.{jpg,jpeg,png,webp,avif}',
-  { eager: true },
-);
-
-// I primi tre progetti, con l'immagine che nel portfolio sta in cima alla pila
-const items = projects.slice(0, 3).map((project) => ({
-  ...project,
-  image: Object.entries(modules)
-    .filter(([path]) => path.includes(`/portfolio/${project.slug}/`))
-    .sort(([a], [b]) => a.localeCompare(b))
-    .slice(0, 3)
-    .at(-1)?.[1].default,
-}));
 ---
 
 <section class="projects">
@@ -24,16 +9,8 @@ const items = projects.slice(0, 3).map((project) => ({
     <SectionHeader title="Side project" href="/portfolio" linkLabel="Tutti i progetti" />
 
     <ul class="projects__list">
-      {items.map((item) => (
-        <li>
-          <a href={`/portfolio#${item.slug}`} class="project">
-            <div class="project__frame">
-              {item.image && <Image src={item.image} alt="" width={720} class="project__img" loading="lazy" />}
-            </div>
-            <h3 class="project__title">{item.title}</h3>
-            <p class="project__category">{item.category}</p>
-          </a>
-        </li>
+      {projects.slice(0, 3).map((project) => (
+        <li class="projects__item"><ProjectCard project={project} compact /></li>
       ))}
     </ul>
   </div>
@@ -53,64 +30,10 @@ const items = projects.slice(0, 3).map((project) => ({
 
   .projects__list {
     list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 2rem;
+    margin-top: 1rem;
   }
 
-  .project {
-    display: block;
-  }
-
-  .project:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 6px;
-    border-radius: 4px;
-  }
-
-  .project__frame {
-    aspect-ratio: 4 / 3;
-    border-radius: 6px;
-    border: 1px solid var(--color-border);
-    background: var(--color-surface);
-    overflow: hidden;
-    transition: border-color 150ms ease;
-  }
-
-  .project__img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* Le immagini verticali hanno il titolo in alto */
-    object-position: 50% 15%;
-  }
-
-  .project__title {
-    margin-top: 0.75rem;
-    font-family: var(--font-sans);
-    font-size: var(--text-md);
-    font-weight: 500;
-    line-height: var(--leading-snug);
-  }
-
-  .project__category {
-    margin-top: 0.25rem;
-    font-size: var(--text-sm);
-    line-height: var(--leading-snug);
-    color: var(--color-muted);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .project:hover .project__frame {
-      border-color: var(--color-accent);
-    }
-  }
-
-  @media (max-width: 640px) {
-    .projects__list {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
+  .projects__item + .projects__item {
+    border-top: 1px solid var(--color-border);
   }
 </style>
