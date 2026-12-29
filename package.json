@@ -9,6 +9,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
     "@fontsource/inter": "^5.3.1",
     "astro": "^7.2.7",
     "satori": "^0.67.2",
