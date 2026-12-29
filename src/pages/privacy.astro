@@ -113,7 +113,7 @@ const updated = new Date('2026-12-11').toLocaleDateString('it-IT', {
     font-weight: 400;
     line-height: var(--leading-tight);
     color: var(--color-heading);
-    margin-top: 4rem;
+    margin-top: 7rem;
   }
 
   .legal__lead {
@@ -146,6 +146,9 @@ const updated = new Date('2026-12-11').toLocaleDateString('it-IT', {
     margin-bottom: 1rem;
     line-height: var(--leading-snug);
   }
+
+  /* Primo titolo: stessa distanza dalla linea del testo degli articoli */
+  .legal__body h2:first-child { margin-top: 1rem; }
 
   .legal__body p { margin-bottom: var(--space-paragraph); }
   .legal__body ul { padding-left: 1.5rem; margin-bottom: var(--space-paragraph); }

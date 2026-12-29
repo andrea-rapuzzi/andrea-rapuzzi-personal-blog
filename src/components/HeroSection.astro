@@ -81,6 +81,11 @@ const {
     margin-top: 1.75rem;
   }
 
+  /* Senza sottotitolo: stessa distanza titolo-descrizione degli articoli */
+  .hero__name + .hero__bio {
+    margin-top: 1rem;
+  }
+
   /* Riga delle CTA: l'orario è ancorato in basso a destra e non ne cambia l'altezza */
   .hero__footer {
     position: relative;
@@ -163,7 +168,7 @@ const {
 
   @media (max-width: 640px) {
     .hero {
-      padding-top: 5rem;
+      padding-bottom: 3rem;
     }
 
     .hero__deco {
