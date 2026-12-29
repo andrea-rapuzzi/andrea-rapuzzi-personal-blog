@@ -5,7 +5,10 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="site-footer__inner">
     <p class="site-footer__copy">© {year} Andrea Rapuzzi</p>
-    <a href="/privacy" class="site-footer__link">Privacy</a>
+    <nav class="site-footer__links" aria-label="Link a fondo pagina">
+      <a href="/rss.xml" class="site-footer__link">RSS</a>
+      <a href="/privacy" class="site-footer__link">Privacy</a>
+    </nav>
   </div>
 </footer>
 
@@ -22,6 +25,11 @@ const year = new Date().getFullYear();
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+  }
+
+  .site-footer__links {
+    display: flex;
+    gap: 1.25rem;
   }
 
   .site-footer__link {
