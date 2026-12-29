@@ -1,6 +1,6 @@
 ---
-// Monogramma con link alla home. L'altezza segue il testo intorno (em):
-// nelle breadcrumb prende il posto della voce "Home".
+// Monogramma con link alla home: nelle breadcrumb prende il posto della
+// voce "Home". Le misure sono in em, quindi segue il testo intorno.
 import { MONOGRAM_WIDTH, MONOGRAM_HEIGHT, MONOGRAM_PATH } from '../lib/monogram';
 ---
 
@@ -26,9 +26,14 @@ import { MONOGRAM_WIDTH, MONOGRAM_HEIGHT, MONOGRAM_PATH } from '../lib/monogram'
     inset: -1rem -0.5rem -1rem -1rem;
   }
 
+  /* Alto quanto le maiuscole di Inter (0.73em) più 0.05em sopra e sotto:
+     le punte gotiche devono sporgere un filo per sembrare in linea.
+     Il margine negativo compensa il vuoto sotto la bandiera della r. */
   .home-mark svg {
     display: block;
-    height: 1em;
+    height: 0.83em;
+    margin-right: -0.1em;
+    overflow: visible; /* altezza frazionaria: senza, le punte si tagliano */
     width: auto;
     fill: currentColor;
   }
