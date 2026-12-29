@@ -19,13 +19,6 @@
 html {
   font-family: var(--font-sans);
   background-color: var(--color-bg);
-  /* Grana da carta stampata, dietro ai contenuti: non tocca testo e immagini.
-     È lo sfondo della pagina e non un livello fisso sopra: scorre senza costi
-     e non interferisce con il colore delle barre di Safari su iPhone.
-     PNG 256px a metà misura: un puntino = un pixel sugli schermi retina.
-     Intensità: è l'alpha dentro al PNG. */
-  background-image: url('../assets/texture/grain.png');
-  background-size: 128px 128px;
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   /* Mai grassetti o corsivi inventati dal browser: se un peso non è
@@ -59,7 +52,34 @@ strong, b { font-weight: 600; }
 /* Testo corrente: niente parole orfane a fine paragrafo, margine destro più regolare */
 p, li, blockquote { text-wrap: pretty; }
 
+/* Grana da carta stampata: più fitta in basso al centro dello schermo, svanisce
+   salendo. Sta dietro ai contenuti e resta ferma mentre la pagina scorre.
+   - Tono su tono (puntini Pale King's Blue e blu scuro): non ingrigisce il fondo.
+     Colori e intensità massima sono dentro al PNG.
+   - PNG 256px a metà misura: un puntino = un pixel sugli schermi retina.
+   - 100lvh dall'alto: la sfumatura non salta quando Safari nasconde le barre.
+   - Nessun background-color: Safari lo userebbe per tingere le barre. */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url('../assets/texture/grain.png');
+  background-size: 128px 128px;
+  --grain-fade: radial-gradient(
+    ellipse max(75vw, 32rem) 85% at 50% 100%,
+    #000 0%, rgb(0 0 0 / 0.85) 25%, rgb(0 0 0 / 0.55) 52%, rgb(0 0 0 / 0.2) 78%, transparent 100%
+  );
+  -webkit-mask-image: var(--grain-fade);
+  mask-image: var(--grain-fade);
+}
+
 /* Chi chiede più contrasto o stampa vede lo sfondo liscio */
 @media (prefers-contrast: more), print {
-  html { background-image: none; }
+  body::before { display: none; }
 }
