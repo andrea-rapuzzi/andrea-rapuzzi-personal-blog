@@ -10,8 +10,8 @@ interface Props {
 
 const {
   heading = "Andrea Rapuzzi",
-  subtitle = "Consumer Experience Manager @Nestlé Waters",
-  bio = "Digital marketer, vibe coder nel weekend, pessimo copywriter. Questo è il mio piccolo angolo di open web.",
+  subtitle = "CX Lead @Nestlé Waters",
+  bio = "Ciao! io sono Andrea e questo è il mio piccolo angolo di internet. Digital marketer per passione, programmatore della domenica, pessimo copywriter. Dal lunedì al venerdì mi occupo di CX in Nestlé, mentre nel weekend perdo tempo tra film, progetti sgangherati, e qualche buon vinile.",
   cta = {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/andrea-rapuzzi/",
@@ -21,8 +21,8 @@ const {
 } = Astro.props;
 ---
 
-<section class="hero" style={`--hero-top: ${topPadding}`}>
-  <div class="hero__inner page-hero__text">
+<section class="hero" style={`padding-top: ${topPadding}`}>
+  <div class="hero__inner">
     <h1 class="hero__name">{heading}</h1>
     {subtitle && <p class="hero__title">{subtitle}</p>}
     {(bio || Astro.slots.has('bio')) && <p class="hero__bio">{bio}<slot name="bio" /></p>}
@@ -50,7 +50,7 @@ const {
 
 <style>
   .hero {
-    padding: var(--hero-top) var(--gutter) 5rem;
+    padding: 7rem var(--gutter) 5rem;
     max-width: var(--max-width);
     margin: 0 auto;
   }
@@ -168,7 +168,6 @@ const {
 
   @media (max-width: 640px) {
     .hero {
-      padding-top: 2.5rem;
       padding-bottom: 3rem;
     }
 

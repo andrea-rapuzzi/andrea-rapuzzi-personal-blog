@@ -36,28 +36,24 @@ const formattedDate = date.toLocaleDateString('it-IT', {
   <body>
     <div class="post-page">
       <header class="post-header">
-        <div class="page-hero post-hero">
-          <nav class="breadcrumb" aria-label="Breadcrumb">
-            <ol class="breadcrumb__list">
-              <li class="breadcrumb__item"><HomeMark /></li>
-              <li class="breadcrumb__item"><a href="/blog" class="breadcrumb__link">Blog</a></li>
-              <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">{frontmatter.title}</li>
-            </ol>
-          </nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><HomeMark /></li>
+            <li class="breadcrumb__item"><a href="/blog" class="breadcrumb__link">Blog</a></li>
+            <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">{frontmatter.title}</li>
+          </ol>
+        </nav>
 
-          <div class="page-hero__text">
-            <h1 class="post-title">{frontmatter.title}</h1>
-            {frontmatter.description && (
-              <p class="post-description">{frontmatter.description}</p>
-            )}
+        <h1 class="post-title">{frontmatter.title}</h1>
+        {frontmatter.description && (
+          <p class="post-description">{frontmatter.description}</p>
+        )}
 
-            <div class="post-meta">
-              {frontmatter.tags?.map((tag: string) => {
-                return <span class="post-meta__tag">{tag}</span>;
-              })}
-              <time class="post-meta__date">{formattedDate}</time>
-            </div>
-          </div>
+        <div class="post-meta">
+          {frontmatter.tags?.map((tag: string) => {
+            return <span class="post-meta__tag">{tag}</span>;
+          })}
+          <time class="post-meta__date">{formattedDate}</time>
         </div>
 
         {frontmatter.image?.url && (
@@ -108,12 +104,9 @@ const formattedDate = date.toLocaleDateString('it-IT', {
 
   /* ── Breadcrumb ── */
   .post-header {
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .post-hero {
     padding-top: 3.5rem;
     padding-bottom: 3rem;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .breadcrumb {
@@ -207,7 +200,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
 
   /* ── Cover ── */
   .post-cover {
-    padding-bottom: 3rem;
+    margin-top: 3rem;
   }
 
   .post-cover img {
@@ -332,14 +325,6 @@ const formattedDate = date.toLocaleDateString('it-IT', {
   }
 
   @media (max-width: 640px) {
-    .post-hero {
-      row-gap: 2.5rem;
-    }
-
-    .post-title {
-      margin-top: 0;
-    }
-
     .breadcrumb__item--current {
       max-width: 24ch;
     }

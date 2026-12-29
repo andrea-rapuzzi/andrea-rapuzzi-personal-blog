@@ -31,23 +31,21 @@ const allTags = [...new Set(posts.flatMap((p) => p.tags))].sort();
   imageAlt="Blog di Andrea Rapuzzi"
 >
   <main>
-    <div class="page-hero">
-      <div class="blog-hero-wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <ol class="breadcrumb__list">
-            <li class="breadcrumb__item"><HomeMark /></li>
-            <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Blog</li>
-          </ol>
-        </nav>
-      </div>
-
-      <HeroSection
-        heading="Blog"
-        subtitle=""
-        bio="Un archivio di pensieri su design, tecnologia e tutto ciò che si trova nel mezzo."
-        cta={null}
-      />
+    <div class="blog-hero-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li class="breadcrumb__item"><HomeMark /></li>
+          <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Blog</li>
+        </ol>
+      </nav>
     </div>
+
+    <HeroSection
+      heading="Blog"
+      subtitle=""
+      bio="Un archivio di pensieri su design, tecnologia e tutto ciò che si trova nel mezzo."
+      cta={null}
+    />
 
     <div class="blog">
       <div class="blog__inner">

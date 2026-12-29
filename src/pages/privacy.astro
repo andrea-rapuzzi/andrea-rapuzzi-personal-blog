@@ -14,18 +14,16 @@ const updated = new Date('2026-12-11').toLocaleDateString('it-IT', {
   description="Informativa privacy di andrearapuzzi.com: niente cookie, niente tracciamento."
 >
   <main class="legal">
-    <header class="page-hero legal__header">
+    <header class="legal__header">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol class="breadcrumb__list">
           <li class="breadcrumb__item"><HomeMark /></li>
           <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Privacy</li>
         </ol>
       </nav>
-      <div class="page-hero__text">
-        <h1 class="legal__title">Privacy</h1>
-        <p class="legal__lead">La versione breve: questo sito non usa cookie, non ti traccia e non vende nulla di te.</p>
-        <p class="legal__date">Ultimo aggiornamento: <time datetime="2026-12-11">{updated}</time></p>
-      </div>
+      <h1 class="legal__title">Privacy</h1>
+      <p class="legal__lead">La versione breve: questo sito non usa cookie, non ti traccia e non vende nulla di te.</p>
+      <p class="legal__date">Ultimo aggiornamento: <time datetime="2026-12-11">{updated}</time></p>
     </header>
 
     <article class="legal__body">
@@ -160,10 +158,5 @@ const updated = new Date('2026-12-11').toLocaleDateString('it-IT', {
     color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-
-  @media (max-width: 640px) {
-    .legal__header { row-gap: 2.5rem; }
-    .legal__title { margin-top: 0; }
   }
 </style>

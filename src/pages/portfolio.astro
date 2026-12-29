@@ -14,29 +14,27 @@ import { projects } from "../data/portfolio";
   imageAlt="Andrea Rapuzzi — Portfolio progetti"
 >
   <main>
-    <div class="page-hero">
-      <div class="wrap wrap--top">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <ol class="breadcrumb__list">
-            <li class="breadcrumb__item">
-              <HomeMark />
-            </li>
-            <li
-              class="breadcrumb__item breadcrumb__item--current"
-              aria-current="page"
-            >
-              Portfolio
-            </li>
-          </ol>
-        </nav>
-      </div>
-
-      <HeroSection heading="Portfolio" subtitle="" bio="" cta={null}>
-        <Fragment slot="bio">
-          Oltre al ruolo in Nestlé, collaboro con realtà in cui mi riconosco: design, brand identity e sviluppo web.
-        </Fragment>
-      </HeroSection>
+    <div class="wrap wrap--top">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li class="breadcrumb__item">
+            <HomeMark />
+          </li>
+          <li
+            class="breadcrumb__item breadcrumb__item--current"
+            aria-current="page"
+          >
+            Portfolio
+          </li>
+        </ol>
+      </nav>
     </div>
+
+    <HeroSection heading="Portfolio" subtitle="" bio="" cta={null}>
+      <Fragment slot="bio">
+        Oltre al ruolo in Nestlé, collaboro con realtà in cui mi riconosco: design, brand identity e sviluppo web.
+      </Fragment>
+    </HeroSection>
 
     <div class="wrap">
       <div class="grid">
