@@ -1,0 +1,58 @@
+---
+interface Props {
+  title: string;
+  href: string;
+  linkLabel: string;
+}
+
+const { title, href, linkLabel } = Astro.props;
+---
+
+<header class="section-header">
+  <h2 class="section-header__title">{title}</h2>
+  <a href={href} class="section-header__link">{linkLabel} <span aria-hidden="true">→</span></a>
+</header>
+
+<style>
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .section-header__title {
+    font-size: var(--text-2xl);
+  }
+
+  .section-header__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color-accent);
+    border: 1px solid var(--color-border);
+    border-radius: 99px;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 160ms var(--ease-out);
+  }
+
+  .section-header__link:active {
+    transform: scale(0.97);
+  }
+
+  .section-header__link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .section-header__link:hover {
+      background: color-mix(in oklch, var(--color-accent) 12%, transparent);
+      border-color: var(--color-accent);
+    }
+  }
+</style>

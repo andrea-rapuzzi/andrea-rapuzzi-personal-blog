@@ -10,8 +10,8 @@ interface Props {
 
 const {
   heading = "Andrea Rapuzzi",
-  subtitle = "CX Lead @Nestlé Waters",
-  bio = "Ciao! io sono Andrea e questo è il mio piccolo angolo di internet. Digital marketer per passione, programmatore della domenica, pessimo copywriter. Dal lunedì al venerdì mi occupo di CX in Nestlé, mentre nel weekend perdo tempo tra film, progetti sgangherati, e qualche buon vinile.",
+  subtitle = "CX Manager @Nestlé Waters",
+  bio = "Digital marketer, vibe coder nel weekend, pessimo copywriter. Questo è il mio piccolo angolo di open web.",
   cta = {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/andrea-rapuzzi/",
@@ -79,6 +79,11 @@ const {
     line-height: var(--leading-body);
     color: var(--color-muted);
     margin-top: 1.75rem;
+  }
+
+  /* Senza sottotitolo: stessa distanza titolo-descrizione degli articoli */
+  .hero__name + .hero__bio {
+    margin-top: 1rem;
   }
 
   /* Riga delle CTA: l'orario è ancorato in basso a destra e non ne cambia l'altezza */
@@ -163,7 +168,7 @@ const {
 
   @media (max-width: 640px) {
     .hero {
-      padding-top: 5rem;
+      padding-bottom: 3rem;
     }
 
     .hero__deco {

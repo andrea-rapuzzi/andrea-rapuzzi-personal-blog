@@ -1,0 +1,86 @@
+---
+import { books } from '../data/books';
+---
+
+<section class="books">
+  <div class="books__inner">
+    <h2 class="books__heading">Letture</h2>
+
+    <ul class="books__list">
+      {books.map((book) => (
+        <li class="book-row">
+          <h3 class="book-row__title">{book.title}</h3>
+          <p class="book-row__author">{book.author}</p>
+          <p class="book-row__year">{book.year}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .books {
+    padding: 0 var(--gutter) var(--section-gap);
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .books__inner {
+    border-top: 1px solid var(--color-border);
+    padding-top: 3rem;
+  }
+
+  .books__heading {
+    font-size: var(--text-2xl);
+  }
+
+  .books__list {
+    list-style: none;
+    margin-top: 1rem;
+  }
+
+  /* Stesse colonne dell'elenco articoli: anno sotto le date, titolo sotto i titoli */
+  .book-row {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr auto;
+    grid-template-areas: 'year title author';
+    column-gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.25rem 0;
+  }
+
+  .book-row + .book-row {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .book-row__title {
+    grid-area: title;
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    font-weight: 500;
+    line-height: var(--leading-snug);
+    color: var(--color-heading);
+  }
+
+  .book-row__author {
+    grid-area: author;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .book-row__year {
+    grid-area: year;
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Su mobile due righe per libro, con l'anno a destra del titolo */
+  @media (max-width: 700px) {
+    .book-row {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: 'title year' 'author author';
+      row-gap: 0.25rem;
+    }
+  }
+</style>

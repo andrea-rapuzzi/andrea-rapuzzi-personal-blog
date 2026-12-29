@@ -1,0 +1,39 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import SectionHeader from './SectionHeader.astro';
+import { projects } from '../data/portfolio';
+---
+
+<section class="projects">
+  <div class="projects__inner">
+    <SectionHeader title="Side project" href="/portfolio" linkLabel="Tutti i progetti" />
+
+    <ul class="projects__list">
+      {projects.slice(0, 3).map((project) => (
+        <li class="projects__item"><ProjectCard project={project} compact /></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .projects {
+    padding: 0 var(--gutter) var(--section-gap);
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .projects__inner {
+    border-top: 1px solid var(--color-border);
+    padding-top: 3rem;
+  }
+
+  .projects__list {
+    list-style: none;
+    margin-top: 1rem;
+  }
+
+  .projects__item + .projects__item {
+    border-top: 1px solid var(--color-border);
+  }
+</style>

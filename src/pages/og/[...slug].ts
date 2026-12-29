@@ -7,7 +7,7 @@ import { renderCard, type OgCard } from '../../lib/og';
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
   const pages: Record<string, OgCard> = {
-    home: { title: 'andrea rapuzzi', subtitle: 'CX Lead @Nestlé Waters' },
+    home: { title: 'andrea rapuzzi', subtitle: 'Consumer Experience Manager @Nestlé Waters' },
     blog: { title: 'blog', subtitle: 'Articoli di Andrea Rapuzzi' },
     portfolio: { title: 'side project', subtitle: 'Portfolio di Andrea Rapuzzi' },
   };
