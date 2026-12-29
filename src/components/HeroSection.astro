@@ -21,7 +21,7 @@ const {
 } = Astro.props;
 ---
 
-<section class="hero" style={`padding-top: ${topPadding}`}>
+<section class="hero" style={`--hero-top: ${topPadding}`}>
   <div class="hero__inner">
     <h1 class="hero__name">{heading}</h1>
     {subtitle && <p class="hero__title">{subtitle}</p>}
@@ -50,7 +50,7 @@ const {
 
 <style>
   .hero {
-    padding: 7rem var(--gutter) 5rem;
+    padding: var(--hero-top) var(--gutter) 5rem;
     max-width: var(--max-width);
     margin: 0 auto;
   }
@@ -79,6 +79,11 @@ const {
     line-height: var(--leading-body);
     color: var(--color-muted);
     margin-top: 1.75rem;
+  }
+
+  /* Senza sottotitolo: stessa distanza titolo-descrizione degli articoli */
+  .hero__name + .hero__bio {
+    margin-top: 1rem;
   }
 
   /* Riga delle CTA: l'orario è ancorato in basso a destra e non ne cambia l'altezza */
@@ -163,7 +168,8 @@ const {
 
   @media (max-width: 640px) {
     .hero {
-      padding-top: 5rem;
+      padding-top: 2.5rem;
+      padding-bottom: 3rem;
     }
 
     .hero__deco {

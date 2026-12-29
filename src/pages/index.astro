@@ -7,10 +7,12 @@ import BooksCarousel from '../components/BooksCarousel.astro';
 
 <Layout title="Andrea Rapuzzi — CX Lead @Nestlé Waters">
   <main>
-    <HeroSection
-      topPadding="11.5rem"
-      secondaryCta={{ label: "Side project", href: "/portfolio" }}
-    />
+    <div class="page-hero">
+      <HeroSection
+        topPadding="11.5rem"
+        secondaryCta={{ label: "Side project", href: "/portfolio" }}
+      />
+    </div>
     <ArticlesGrid />
     <BooksCarousel />
   </main>
