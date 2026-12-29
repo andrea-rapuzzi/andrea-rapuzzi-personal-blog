@@ -27,7 +27,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
     <SocialMeta
       title={frontmatter.title}
       description={frontmatter.description}
-      image={`/og/posts/${slug}.${frontmatter.image?.ogUrl ? 'jpg' : 'png'}`}
+      image={frontmatter.image?.ogUrl || `/og/posts/${slug}.png`}
       imageAlt={(frontmatter.image?.ogUrl && frontmatter.image.alt) || frontmatter.title}
       type="article"
     />

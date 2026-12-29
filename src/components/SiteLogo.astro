@@ -1,5 +1,5 @@
 ---
-import { SEAL_VIEWBOX, SEAL_PATH, LETTERS_PATH } from '../lib/monogram';
+import { MONOGRAM_WIDTH, MONOGRAM_HEIGHT, MONOGRAM_PATH } from '../lib/monogram';
 
 interface Props {
   /** Sopra al contenuto, senza spostarlo: per la home, che ha già spazio in alto */
@@ -10,9 +10,8 @@ const { overlay = false } = Astro.props;
 
 <header class:list={['site-logo', { 'site-logo--overlay': overlay }]}>
   <a href="/" class="site-logo__link" aria-label="Andrea Rapuzzi, home">
-    <svg viewBox={SEAL_VIEWBOX} width="56" height="56" aria-hidden="true">
-      <path class="site-logo__stamp" d={SEAL_PATH}></path>
-      <path class="site-logo__letters" fill-rule="evenodd" d={LETTERS_PATH}></path>
+    <svg viewBox={`0 0 ${MONOGRAM_WIDTH} ${MONOGRAM_HEIGHT}`} height="40" aria-hidden="true">
+      <path d={MONOGRAM_PATH}></path>
     </svg>
   </a>
 </header>
@@ -33,20 +32,15 @@ const { overlay = false } = Astro.props;
   .site-logo__link {
     display: block;
     width: fit-content;
-    border-radius: 50%;
+    color: var(--color-heading);
+    transition: color 0.2s;
   }
 
   .site-logo svg {
     display: block;
-    transition: transform 250ms var(--ease-out);
-  }
-
-  .site-logo__stamp {
-    fill: var(--color-pop);
-  }
-
-  .site-logo__letters {
-    fill: var(--color-bg);
+    height: 2.5rem;
+    width: auto;
+    fill: currentColor;
   }
 
   .site-logo__link:focus-visible {
@@ -55,9 +49,8 @@ const { overlay = false } = Astro.props;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    /* Un petalo del timbro: 360° / 14 */
-    .site-logo__link:hover svg {
-      transform: rotate(-25.7deg);
+    .site-logo__link:hover {
+      color: var(--color-pop);
     }
   }
 

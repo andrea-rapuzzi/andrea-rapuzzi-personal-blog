@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
-import { sealSvg } from './monogram';
+import { monogramSvg, MONOGRAM_WIDTH, MONOGRAM_HEIGHT } from './monogram';
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -11,18 +11,10 @@ export const OG_HEIGHT = 630;
 const VIOLET = '#272a71';
 const INK = '#e7f4ff';
 const PALE = '#bad9ef';
-const POP = '#f2cf3b';
-
-const themes = {
-  violet: { bg: VIOLET, ink: INK, sub: PALE, stamp: POP, letters: VIOLET },
-  pale: { bg: PALE, ink: VIOLET, sub: VIOLET, stamp: POP, letters: VIOLET },
-  yellow: { bg: POP, ink: VIOLET, sub: VIOLET, stamp: VIOLET, letters: POP },
-};
 
 export interface OgCard {
   title: string;
   subtitle: string;
-  theme?: keyof typeof themes;
 }
 
 const root = process.cwd();
@@ -36,11 +28,12 @@ const fonts = Promise.all([
 // l'intero titolo passa a Inter, invece di mescolare due font.
 const BAJERN_ONLY = /^[A-Za-z !,\-.?–—‘’“”]+$/;
 
-// Tutto sta nel quadrato centrale di 630 px: molte chat ritagliano lì
-const MAX_WIDTH = 580;
-const MAX_HEIGHT = 325;
+const MARGIN = 80;
+const MAX_WIDTH = OG_WIDTH - MARGIN * 2;
+const MAX_HEIGHT = 290;
+const MAX_SIZE = 136;
 
-/** Divide il titolo in righe equilibrate e trova il corpo più grande che ci sta */
+/** Il corpo più grande che ci sta, con meno righe possibile a parità di corpo */
 function fitTitle(title: string, charWidth: number, lineHeight: number) {
   const words = title.trim().split(/\s+/);
   let best = { size: 0, lines: [title] };
@@ -49,11 +42,11 @@ function fitTitle(title: string, charWidth: number, lineHeight: number) {
     const size = Math.min(
       MAX_WIDTH / (longest * charWidth),
       MAX_HEIGHT / (lines.length * lineHeight),
-      300
+      MAX_SIZE
     );
     if (size > best.size) best = { size: Math.floor(size), lines };
   };
-  for (let limit = 1; limit <= title.length; limit++) {
+  for (let limit = title.length; limit > 0; limit--) {
     const lines: string[] = [];
     for (const word of words) {
       const last = lines.at(-1);
@@ -73,14 +66,14 @@ const box = (style: Record<string, unknown>, children: unknown) => ({
   props: { style: { display: 'flex', ...style }, children },
 });
 
-export async function renderCard({ title, subtitle, theme = 'violet' }: OgCard) {
+export async function renderCard({ title, subtitle }: OgCard) {
   const [bajern, inter500, inter600] = await fonts;
-  const c = themes[theme];
   const text = title.replaceAll("'", '’');
   const display = BAJERN_ONLY.test(text);
-  const lineHeight = display ? 0.92 : 1.1;
+  const lineHeight = display ? 0.95 : 1.1;
   const { size, lines } = fitTitle(text, display ? 0.4 : 0.58, lineHeight);
-  const seal = `data:image/svg+xml;base64,${Buffer.from(sealSvg(c.stamp, c.letters)).toString('base64')}`;
+  const markHeight = 72;
+  const mark = `data:image/svg+xml;base64,${Buffer.from(monogramSvg(INK)).toString('base64')}`;
 
   const svg = await satori(
     box(
@@ -89,29 +82,38 @@ export async function renderCard({ title, subtitle, theme = 'violet' }: OgCard) 
         height: '100%',
         boxSizing: 'border-box',
         flexDirection: 'column',
-        alignItems: 'center',
+        alignItems: 'flex-start',
         justifyContent: 'space-between',
-        padding: '36px 0 44px',
-        background: c.bg,
-        color: c.ink,
+        padding: `72px ${MARGIN}px`,
+        background: VIOLET,
+        color: INK,
         fontFamily: 'Inter',
       },
       [
-        { type: 'img', props: { src: seal, width: 116, height: 116 } },
-        box(
-          {
-            flexDirection: 'column',
-            alignItems: 'center',
-            fontFamily: display ? 'Bajern' : 'Inter',
-            fontWeight: display ? 400 : 600,
-            fontSize: size,
-            lineHeight,
-            position: 'relative',
-            top: -16,
+        {
+          type: 'img',
+          props: {
+            src: mark,
+            width: Math.round((markHeight * MONOGRAM_WIDTH) / MONOGRAM_HEIGHT),
+            height: markHeight,
           },
-          lines.map((line) => box({ whiteSpace: 'nowrap' }, line))
-        ),
-        box({ fontSize: 30, fontWeight: 500, color: c.sub }, subtitle),
+        },
+        box({ flexDirection: 'column', alignItems: 'flex-start' }, [
+          box(
+            {
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              fontFamily: display ? 'Bajern' : 'Inter',
+              fontWeight: display ? 400 : 600,
+              fontSize: size,
+              lineHeight,
+              // Compensa il bianco a sinistra della prima lettera
+              marginLeft: display ? -Math.round(size * 0.03) : 0,
+            },
+            lines.map((line) => box({ whiteSpace: 'nowrap' }, line))
+          ),
+          box({ fontSize: 28, fontWeight: 500, color: PALE, marginTop: 28 }, subtitle),
+        ]),
       ]
     ) as Parameters<typeof satori>[0],
     {
@@ -125,15 +127,4 @@ export async function renderCard({ title, subtitle, theme = 'violet' }: OgCard) 
     }
   );
   return sharp(Buffer.from(svg)).png({ palette: true }).toBuffer();
-}
-
-/** Copertina di un articolo (file in public/) con il sigillo in basso al centro */
-export async function renderCover(publicPath: string) {
-  const size = 104;
-  const seal = await sharp(Buffer.from(sealSvg(POP, VIOLET))).resize(size, size).png().toBuffer();
-  return sharp(resolve(root, 'public', publicPath.replace(/^\//, '')))
-    .resize(OG_WIDTH, OG_HEIGHT, { fit: 'cover' })
-    .composite([{ input: seal, left: (OG_WIDTH - size) / 2, top: OG_HEIGHT - size - 24 }])
-    .jpeg({ quality: 88 })
-    .toBuffer();
 }
