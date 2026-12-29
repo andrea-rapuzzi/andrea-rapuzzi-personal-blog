@@ -1,0 +1,44 @@
+---
+// Monogramma con link alla home. L'altezza segue il testo intorno (em):
+// nelle breadcrumb prende il posto della voce "Home".
+import { MONOGRAM_WIDTH, MONOGRAM_HEIGHT, MONOGRAM_PATH } from '../lib/monogram';
+---
+
+<a href="/" class="home-mark" aria-label="Home">
+  <svg viewBox={`0 0 ${MONOGRAM_WIDTH} ${MONOGRAM_HEIGHT}`} aria-hidden="true">
+    <path d={MONOGRAM_PATH}></path>
+  </svg>
+</a>
+
+<style>
+  .home-mark {
+    position: relative;
+    display: block;
+    width: fit-content;
+    color: var(--color-muted);
+    transition: color 0.2s;
+  }
+
+  /* Il segno è piccolo: l'area da toccare resta di circa 44px */
+  .home-mark::after {
+    content: '';
+    position: absolute;
+    inset: -1rem -0.5rem -1rem -1rem;
+  }
+
+  .home-mark svg {
+    display: block;
+    height: 1em;
+    width: auto;
+    fill: currentColor;
+  }
+
+  .home-mark:hover {
+    color: var(--color-ink);
+  }
+
+  .home-mark:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+</style>

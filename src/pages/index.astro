@@ -1,11 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HomeMark from '../components/HomeMark.astro';
 import HeroSection from '../components/HeroSection.astro';
 import ArticlesGrid from '../components/ArticlesGrid.astro';
 import BooksCarousel from '../components/BooksCarousel.astro';
 ---
 
-<Layout title="Andrea Rapuzzi — CX Lead @Nestlé Waters" logoOverlay>
+<Layout title="Andrea Rapuzzi — CX Lead @Nestlé Waters">
+  <header class="home-header"><HomeMark /></header>
   <main>
     <HeroSection
       topPadding="11.5rem"
@@ -15,3 +17,16 @@ import BooksCarousel from '../components/BooksCarousel.astro';
     <BooksCarousel />
   </main>
 </Layout>
+
+<style>
+  /* Stessa altezza delle breadcrumb nelle altre pagine; non sposta la hero */
+  .home-header {
+    position: absolute;
+    left: 0;
+    right: 0;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 3.5rem var(--gutter) 0;
+    font-size: 1.25rem;
+  }
+</style>

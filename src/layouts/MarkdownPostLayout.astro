@@ -4,7 +4,7 @@ import '../styles/fonts';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import SiteFooter from '../components/SiteFooter.astro';
-import SiteLogo from '../components/SiteLogo.astro';
+import HomeMark from '../components/HomeMark.astro';
 import SocialMeta from '../components/SocialMeta.astro';
 
 const { frontmatter, slug } = Astro.props;
@@ -34,12 +34,11 @@ const formattedDate = date.toLocaleDateString('it-IT', {
     <link rel="preload" href="/Bajern.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   </head>
   <body>
-    <SiteLogo />
     <div class="post-page">
       <header class="post-header">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol class="breadcrumb__list">
-            <li class="breadcrumb__item"><a href="/" class="breadcrumb__link">Home</a></li>
+            <li class="breadcrumb__item"><HomeMark /></li>
             <li class="breadcrumb__item"><a href="/blog" class="breadcrumb__link">Blog</a></li>
             <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">{frontmatter.title}</li>
           </ol>
