@@ -243,8 +243,9 @@
   }
 
   /**
-   * I fogli che volano sono cloni a grandezza "foglio": così bordo e angoli arrotondati
-   * restano sottili anche quando l'immagine si rimpicciolisce in una miniatura.
+   * I fogli che volano sono cloni impaginati alla più grande tra le due misure, foglio o
+   * destinazione, e poi rimpiccioliti: un bordo da 1px ingrandito diventerebbe una cornice
+   * (il browser non scende sotto 1px), rimpicciolito resta sottile.
    */
   function ghostFlight(
     k: number,
@@ -256,8 +257,10 @@
     duration: number,
     easing: string,
   ) {
-    const w = pose.w;
-    const h = sheet.offsetHeight * (pose.w / sheet.offsetWidth);
+    const r = target.getBoundingClientRect();
+    const grow = Math.max(1, r.width / pose.w);
+    const w = pose.w * grow;
+    const h = sheet.offsetHeight * (w / sheet.offsetWidth);
     const g = document.createElement('img');
     g.src = shots[k].src;
     g.alt = '';
@@ -272,13 +275,13 @@
     });
     dlg.append(g);
 
-    const r = target.getBoundingClientRect();
     const s = r.width / w;
+    const sheetRad = parseFloat(getComputedStyle(sheet).borderTopLeftRadius) || 6;
     const rad = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 6;
     const at = {
-      transform: `translate(0px, 0px) rotate(${pose.angle}rad) scale(1)`,
+      transform: `translate(0px, 0px) rotate(${pose.angle}rad) scale(${1 / grow})`,
       borderWidth: '1px',
-      borderRadius: '6px',
+      borderRadius: `${sheetRad * grow}px`,
     };
     const to = {
       transform: `translate(${r.left + r.width / 2 - pose.cx}px, ${r.top + r.height / 2 - pose.cy}px) rotate(0rad) scale(${s}, ${r.height / h})`,

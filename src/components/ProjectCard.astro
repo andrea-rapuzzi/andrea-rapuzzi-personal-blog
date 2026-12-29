@@ -4,18 +4,14 @@ import type { Project } from '../data/portfolio';
 
 interface Props {
   project: Project;
-  /** Riga con pila piccola accanto al testo: porta alla card nel portfolio */
+  /** Riga con pila piccola accanto al testo; apre la galleria come la card grande */
   compact?: boolean;
 }
 
 const { project, compact = false } = Astro.props;
-const Tag = compact || project.detail ? 'a' : 'article';
+const Tag = project.detail ? 'a' : 'article';
 const Heading = compact ? 'h3' : 'h2';
-const href = compact
-  ? `/portfolio#${project.slug}`
-  : project.detail
-    ? `/portfolio/${project.slug}`
-    : undefined;
+const href = project.detail ? `/portfolio/${project.slug}` : undefined;
 
 // Carica in automatico le immagini di src/assets/portfolio/<slug>/
 const modules = import.meta.glob<{ default: ImageMetadata }>(
@@ -29,7 +25,7 @@ const images = Object.entries(modules)
   .map(([, mod]) => mod.default);
 
 // Versioni grandi per la galleria, dalla più in alto della pila in giù
-const gallery = compact || project.detail
+const gallery = project.detail
   ? []
   : await Promise.all(
       [...images].reverse().map(async (img) => {
@@ -53,7 +49,7 @@ const stackProps = gallery.length
 const layers: (ImageMetadata | null)[] = images.length ? images : [null, null, null];
 ---
 
-<Tag id={compact ? undefined : project.slug} href={href} class:list={["card", { "card--compact": compact, "card--featured": project.featured && !compact, "card--link": project.detail, "card--gallery": gallery.length > 0 }]} data-card {...galleryProps} style={`--hue: ${project.hue}`}>
+<Tag href={href} class:list={["card", { "card--compact": compact, "card--featured": project.featured && !compact, "card--link": project.detail, "card--gallery": gallery.length > 0 }]} data-card {...galleryProps} style={`--hue: ${project.hue}`}>
   <div class="card__stack" {...stackProps}>
     {layers.map((img, i) => (
       <div class="card__layer" aria-hidden="true" style={`--i: ${i}; --n: ${layers.length}`}>
@@ -69,7 +65,7 @@ const layers: (ImageMetadata | null)[] = images.length ? images : [null, null, n
   <div class="card__body">
     <p class="card__category">{project.category}</p>
     <div class="card__title-row">
-      <Heading class="card__title">{project.title}{compact && <span class="card__inline-arrow" aria-hidden="true">→</span>}</Heading>
+      <Heading class="card__title">{project.title}</Heading>
       {project.detail && !compact && <span class="card__arrow" aria-hidden="true">→</span>}
     </div>
     <p class="card__desc">{compact ? (project.tagline ?? project.summary) : project.summary}</p>
@@ -83,7 +79,6 @@ const layers: (ImageMetadata | null)[] = images.length ? images : [null, null, n
 
 <style>
   .card {
-    scroll-margin-top: 2rem;
     --spring: linear(
       0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%,
       1.077 22.4%, 1.121 25.8%, 1.149 29.7%, 1.159 33.4%, 1.153 36.9%, 1.135 40.6%,
@@ -367,28 +362,6 @@ const layers: (ImageMetadata | null)[] = images.length ? images : [null, null, n
   .card--compact .card__desc {
     margin-top: 0.25rem;
     font-size: var(--text-sm);
-  }
-
-  /* Come nella lista degli articoli: va a capo insieme all'ultima parola */
-  .card__inline-arrow {
-    position: relative;
-    left: 0;
-    padding-left: 0.5rem;
-    color: var(--color-accent);
-  }
-
-  @media (hover: hover) {
-    .card__inline-arrow {
-      left: -6px;
-      opacity: 0;
-      transition: opacity 200ms var(--ease-out), left 200ms var(--ease-out);
-    }
-
-    .card:hover .card__inline-arrow,
-    .card:focus-visible .card__inline-arrow {
-      left: 0;
-      opacity: 1;
-    }
   }
 
   @media (max-width: 640px) {
