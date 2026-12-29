@@ -52,12 +52,15 @@ strong, b { font-weight: 600; }
 /* Testo corrente: niente parole orfane a fine paragrafo, margine destro più regolare */
 p, li, blockquote { text-wrap: pretty; }
 
-/* Grana da carta stampata: più fitta in basso al centro dello schermo, svanisce
-   salendo. Sta dietro ai contenuti e resta ferma mentre la pagina scorre.
+/* Grana da carta stampata: un alone nella parte bassa dello schermo che
+   svanisce in fretta verso l'alto e verso il basso. Sta dietro ai contenuti e
+   resta ferma mentre la pagina scorre.
    - Tono su tono (puntini Pale King's Blue e blu scuro): non ingrigisce il fondo.
      Colori e intensità massima sono dentro al PNG.
    - PNG 256px a metà misura: un puntino = un pixel sugli schermi retina.
-   - 100lvh dall'alto: la sfumatura non salta quando Safari nasconde le barre.
+   - 100svh dall'alto, e la maschera arriva a zero proprio lì: iOS 26 taglia gli
+     elementi fissi al bordo delle barre, così non c'è niente da tagliare.
+     svh non cambia quando le barre si nascondono, quindi l'alone non salta.
    - Nessun background-color: Safari lo userebbe per tingere le barre. */
 body::before {
   content: '';
@@ -66,14 +69,15 @@ body::before {
   left: 0;
   right: 0;
   height: 100vh;
-  height: 100lvh;
+  height: 100svh;
   z-index: -1;
   pointer-events: none;
   background-image: url('../assets/texture/grain.png');
   background-size: 128px 128px;
   --grain-fade: radial-gradient(
-    ellipse max(75vw, 32rem) 85% at 50% 100%,
-    #000 0%, rgb(0 0 0 / 0.85) 25%, rgb(0 0 0 / 0.55) 52%, rgb(0 0 0 / 0.2) 78%, transparent 100%
+    /* centro al 70% + raggio 30% = zero esatto al bordo in basso */
+    ellipse max(75vw, 32rem) 30% at 50% 70%,
+    #000 0%, rgb(0 0 0 / 0.82) 28%, rgb(0 0 0 / 0.36) 58%, rgb(0 0 0 / 0.08) 82%, transparent 100%
   );
   -webkit-mask-image: var(--grain-fade);
   mask-image: var(--grain-fade);
