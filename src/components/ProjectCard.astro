@@ -111,10 +111,13 @@ const layers: (ImageMetadata | null)[] = images.length ? images : [null, null, n
 
   /* ── Pila di immagini ── */
   .card__stack {
+    /* spazio per il ventaglio */
+    --fan-space: 1.25rem;
     position: relative;
     aspect-ratio: 4 / 3;
-    /* spazio per il ventaglio */
-    margin: 0 1.25rem;
+    /* larghezza esplicita: con aspect-ratio Safari ignora i margini laterali */
+    width: calc(100% - 2 * var(--fan-space));
+    margin: 0 var(--fan-space);
   }
 
   .card__layer {
@@ -285,7 +288,7 @@ const layers: (ImageMetadata | null)[] = images.length ? images : [null, null, n
 
     .card--featured .card__stack {
       flex: 1.2;
-      margin: 0 1.75rem;
+      --fan-space: 1.75rem;
     }
 
     .card--featured .card__body {
@@ -296,7 +299,7 @@ const layers: (ImageMetadata | null)[] = images.length ? images : [null, null, n
   /* Schermi stretti: ventaglio più contenuto per non uscire dal viewport */
   @media (max-width: 768px) {
     .card__stack {
-      margin: 0 1.5rem;
+      --fan-space: 1.5rem;
     }
 
     .card__layer {
