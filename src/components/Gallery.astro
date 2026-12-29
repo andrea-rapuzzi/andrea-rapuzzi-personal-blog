@@ -26,8 +26,7 @@
     background: transparent;
     color: var(--color-ink);
     overflow: hidden;
-    /* lo swipe orizzontale lo gestiamo noi */
-    touch-action: pan-y pinch-zoom;
+    overscroll-behavior: none;
   }
 
   .gallery:not([open]) {
@@ -325,6 +324,13 @@
     [...strip.children].forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
   }
 
+  /** Con la galleria aperta la pagina sotto non scorre e non fa "indietro" col trackpad */
+  function lockPage(on: boolean) {
+    const root = document.documentElement.style;
+    root.overflow = on ? 'hidden' : '';
+    root.overscrollBehavior = on ? 'none' : '';
+  }
+
   // ── Scorrimento tra le immagini ──
   // L'immagine vera (img) entra; quella che esce è un clone che poi sparisce.
 
@@ -436,7 +442,7 @@
     buildThumbs();
     show(0);
     dlg.showModal();
-    document.documentElement.style.overflow = 'hidden';
+    lockPage(true);
 
     if (!reduced()) {
       const sheets = ([...card.querySelectorAll('.card__img')] as HTMLElement[]).reverse();
@@ -500,7 +506,7 @@
   function handoff() {
     dlg.close();
     releaseFocus();
-    document.documentElement.style.overflow = '';
+    lockPage(false);
     void card?.offsetHeight; // forza il ricalcolo degli stili con la pila ancora bloccata
     cleanup();
   }
@@ -518,7 +524,7 @@
     releaseFocus();
     settle();
     dlg.removeAttribute('data-closing');
-    document.documentElement.style.overflow = '';
+    lockPage(false);
     dlg.getAnimations({ subtree: true }).forEach((a) => a.cancel());
     dlg.querySelectorAll('.gallery__ghost').forEach((g) => g.remove());
     img.style.visibility = '';
@@ -563,6 +569,38 @@
     if (t === dlg || t.classList.contains('gallery__stage')) close();
   });
 
+  // Finché la galleria è aperta i gesti a un dito restano qui: il browser non sposta la
+  // pagina. Lo zoom a due dita, e lo spostamento mentre si è zoomati, restano nativi.
+  const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.01;
+  const EDGE = 24; // px dal bordo da cui Safari fa partire "indietro" e "avanti"
+
+  dlg.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length > 1 || zoomed() || !e.cancelable) return;
+      const { clientX: x } = e.touches[0];
+      const atEdge = x < EDGE || x > window.innerWidth - EDGE;
+      // sui bottoni no: annullare il tocco annullerebbe anche il click
+      if (atEdge && !(e.target as HTMLElement).closest('button')) e.preventDefault();
+    },
+    { passive: false },
+  );
+  dlg.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length === 1 && !zoomed() && e.cancelable) e.preventDefault();
+    },
+    { passive: false },
+  );
+  // Trackpad: lo scorrimento laterale farebbe cambiare pagina (ctrl + wheel è lo zoom)
+  dlg.addEventListener(
+    'wheel',
+    (e) => {
+      if (!e.ctrlKey && !zoomed()) e.preventDefault();
+    },
+    { passive: false },
+  );
+
   // Swipe: l'immagine segue il dito e la vicina entra dal lato giusto
   type Drag = { x: number; y: number; t: number; dx: number; peek: HTMLImageElement | null; side: number };
   let drag: Drag | null = null;
@@ -571,7 +609,7 @@
     'touchstart',
     (e) => {
       if (drag) return endDrag(false); // secondo dito: è uno zoom
-      if (e.touches.length > 1 || shots.length < 2 || busy || dlg.querySelector('.gallery__ghost')) return;
+      if (e.touches.length > 1 || zoomed() || shots.length < 2 || busy || dlg.querySelector('.gallery__ghost')) return;
       const { clientX: x, clientY: y } = e.touches[0];
       drag = { x, y, t: e.timeStamp, dx: 0, peek: null, side: 0 };
     },
