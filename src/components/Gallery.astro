@@ -6,7 +6,7 @@
   <button class="gallery__btn gallery__nav gallery__prev" type="button" aria-label="Immagine precedente">←</button>
   <button class="gallery__btn gallery__nav gallery__next" type="button" aria-label="Immagine successiva">→</button>
   <div class="gallery__stage">
-    <img class="gallery__img" alt="" />
+    <img class="gallery__img" alt="" decoding="sync" />
     <p class="gallery__caption"></p>
     <div class="gallery__thumbs" role="tablist" aria-label="Immagini del progetto"></div>
   </div>
@@ -26,6 +26,8 @@
     background: transparent;
     color: var(--color-ink);
     overflow: hidden;
+    /* lo swipe orizzontale lo gestiamo noi */
+    touch-action: pan-y pinch-zoom;
   }
 
   .gallery:not([open]) {
@@ -288,6 +290,14 @@
       borderWidth: `${1 / s}px`,
       borderRadius: `${rad / s}px`,
     };
+    // Le miniature a riposo sono velate: il velo cala (o si alza) lungo tutto il volo
+    const veil = getComputedStyle(target).opacity;
+    g.animate({ opacity: dir === 'in' ? [1, veil] : [veil, 1] }, {
+      duration,
+      delay,
+      easing: 'ease-in-out',
+      fill: 'both',
+    });
     target.style.visibility = 'hidden';
     const anim = g.animate(dir === 'in' ? [at, to] : [to, at], {
       duration,
@@ -304,7 +314,7 @@
     });
   }
 
-  function show(n: number, fade = true) {
+  function show(n: number) {
     i = (n + shots.length) % shots.length;
     const s = shots[i];
     img.src = s.src;
@@ -313,7 +323,73 @@
     img.alt = `${title}, immagine ${i + 1} di ${shots.length}`;
     cap.textContent = `${title} · ${i + 1}/${shots.length}`;
     [...strip.children].forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
-    if (fade && !reduced()) img.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 220, easing: OUT });
+  }
+
+  // ── Scorrimento tra le immagini ──
+  // L'immagine vera (img) entra; quella che esce è un clone che poi sparisce.
+
+  let slideAnims: Animation[] = [];
+  let clones: HTMLImageElement[] = [];
+
+  /** Porta subito a riposo lo scorrimento in corso, così un nuovo comando non aspetta */
+  function settle() {
+    slideAnims.forEach((a) => a.cancel());
+    slideAnims = [];
+    clones.forEach((c) => c.remove());
+    clones = [];
+    img.style.transform = '';
+  }
+
+  /** Clone dell'immagine n, fermo dove starebbe quella vera: il centro non cambia col formato */
+  function cloneOf(n: number) {
+    const at = img.getBoundingClientRect();
+    const s = shots[n];
+    const c = img.cloneNode() as HTMLImageElement;
+    c.src = s.src;
+    c.width = s.w;
+    c.height = s.h;
+    c.alt = '';
+    c.style.transform = '';
+    c.style.position = 'absolute';
+    dlg.append(c);
+    c.style.left = `${at.left + at.width / 2 - c.offsetWidth / 2}px`;
+    c.style.top = `${at.top + at.height / 2 - c.offsetHeight / 2}px`;
+    clones.push(c);
+    return c;
+  }
+
+  const slide = (el: HTMLElement, from: number, to: number, opacity?: number[]) => {
+    const a = el.animate(
+      {
+        transform: [`translateX(${from}px)`, `translateX(${to}px)`],
+        ...(opacity && { opacity }),
+      },
+      { duration: 300, easing: OUT, fill: 'both' },
+    );
+    slideAnims.push(a);
+    return a;
+  };
+
+  /**
+   * Passa all'immagine n: con dir 1 entra da destra, con -1 da sinistra.
+   * dx è dove il dito ha lasciato l'immagine attuale.
+   */
+  function go(n: number, dir: number, dx = 0) {
+    settle();
+    n = (n + shots.length) % shots.length;
+    if (n === i) return;
+    if (reduced() || dlg.querySelector('.gallery__ghost')) return show(n);
+    const out = cloneOf(i);
+    show(n);
+    if (dx || dlg.clientWidth <= 768) {
+      const step = dlg.clientWidth;
+      slide(out, dx, -dir * step);
+      slide(img, dir * step + dx, 0).onfinish = settle;
+    } else {
+      // Schermi larghi: basta un accenno di direzione, senza attraversare tutto lo schermo
+      slide(out, 0, -dir * 80, [1, 0]);
+      slide(img, dir * 80, 0, [0, 1]).onfinish = settle;
+    }
   }
 
   function buildThumbs() {
@@ -330,7 +406,7 @@
       t.width = s.w;
       t.height = s.h;
       b.append(t);
-      b.addEventListener('click', () => show(k));
+      b.addEventListener('click', () => go(k, Math.sign(k - i)));
       strip.append(b);
     });
   }
@@ -358,7 +434,7 @@
 
     dlg.toggleAttribute('data-single', shots.length < 2);
     buildThumbs();
-    show(0, false);
+    show(0);
     dlg.showModal();
     document.documentElement.style.overflow = 'hidden';
 
@@ -391,6 +467,7 @@
   async function close() {
     if (busy || !dlg.open) return;
     busy = true;
+    settle();
     if (!reduced() && card) {
       dlg.setAttribute('data-closing', '');
       const sheets = ([...card.querySelectorAll('.card__img')] as HTMLElement[]).reverse();
@@ -439,6 +516,7 @@
 
   function cleanup() {
     releaseFocus();
+    settle();
     dlg.removeAttribute('data-closing');
     document.documentElement.style.overflow = '';
     dlg.getAnimations({ subtree: true }).forEach((a) => a.cancel());
@@ -471,13 +549,13 @@
       open(c);
     }
     if (!dlg.open) return;
-    if (e.key === 'ArrowRight') show(i + 1);
-    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') go(i + 1, 1);
+    if (e.key === 'ArrowLeft') go(i - 1, -1);
   });
 
   dlg.querySelector('.gallery__close')!.addEventListener('click', close);
-  dlg.querySelector('.gallery__prev')!.addEventListener('click', () => show(i - 1));
-  dlg.querySelector('.gallery__next')!.addEventListener('click', () => show(i + 1));
+  dlg.querySelector('.gallery__prev')!.addEventListener('click', () => go(i - 1, -1));
+  dlg.querySelector('.gallery__next')!.addEventListener('click', () => go(i + 1, 1));
 
   // Click sullo sfondo chiude
   dlg.addEventListener('click', (e) => {
@@ -485,13 +563,61 @@
     if (t === dlg || t.classList.contains('gallery__stage')) close();
   });
 
-  // Swipe orizzontale su touch
-  let x0: number | null = null;
-  dlg.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
-  dlg.addEventListener('touchend', (e) => {
-    if (x0 === null || shots.length < 2) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    x0 = null;
-    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
-  });
+  // Swipe: l'immagine segue il dito e la vicina entra dal lato giusto
+  type Drag = { x: number; y: number; t: number; dx: number; peek: HTMLImageElement | null; side: number };
+  let drag: Drag | null = null;
+
+  dlg.addEventListener(
+    'touchstart',
+    (e) => {
+      if (drag) return endDrag(false); // secondo dito: è uno zoom
+      if (e.touches.length > 1 || shots.length < 2 || busy || dlg.querySelector('.gallery__ghost')) return;
+      const { clientX: x, clientY: y } = e.touches[0];
+      drag = { x, y, t: e.timeStamp, dx: 0, peek: null, side: 0 };
+    },
+    { passive: true },
+  );
+
+  dlg.addEventListener(
+    'touchmove',
+    (e) => {
+      if (!drag) return;
+      const dx = e.touches[0].clientX - drag.x;
+      if (!drag.side) {
+        const dy = e.touches[0].clientY - drag.y;
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dy) > Math.abs(dx)) return void (drag = null); // gesto verticale
+        settle();
+      }
+      drag.dx = dx;
+      if (reduced()) return void (drag.side = 1);
+      const side = dx < 0 ? 1 : -1;
+      if (side !== drag.side) {
+        drag.peek?.remove();
+        // il clone si misura sull'immagine ferma
+        img.style.transform = '';
+        drag.peek = cloneOf((i + side + shots.length) % shots.length);
+        drag.side = side;
+      }
+      img.style.transform = `translateX(${dx}px)`;
+      drag.peek!.style.transform = `translateX(${dx + side * dlg.clientWidth}px)`;
+    },
+    { passive: true },
+  );
+
+  function endDrag(commit: boolean, now = 0) {
+    const d = drag;
+    drag = null;
+    if (!d?.side) return;
+    const flick = Math.abs(d.dx) > 15 && Math.abs(d.dx) / (now - d.t) > 0.4;
+    const dir = d.dx < 0 ? 1 : -1;
+    if (commit && (Math.abs(d.dx) > 50 || flick)) return go(i + dir, dir, d.dx);
+    if (!d.peek) return;
+    // troppo corto: torna tutto al suo posto
+    slide(d.peek, d.dx + dir * dlg.clientWidth, dir * dlg.clientWidth);
+    slide(img, d.dx, 0).onfinish = settle;
+  }
+
+  dlg.addEventListener('touchend', (e) => endDrag(true, e.timeStamp));
+  dlg.addEventListener('touchcancel', () => endDrag(false));
 </script>
