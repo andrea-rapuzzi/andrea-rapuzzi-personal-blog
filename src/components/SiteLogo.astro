@@ -1,0 +1,69 @@
+---
+import { SEAL_VIEWBOX, SEAL_PATH, LETTERS_PATH } from '../lib/monogram';
+
+interface Props {
+  /** Sopra al contenuto, senza spostarlo: per la home, che ha già spazio in alto */
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+---
+
+<header class:list={['site-logo', { 'site-logo--overlay': overlay }]}>
+  <a href="/" class="site-logo__link" aria-label="Andrea Rapuzzi, home">
+    <svg viewBox={SEAL_VIEWBOX} width="56" height="56" aria-hidden="true">
+      <path class="site-logo__stamp" d={SEAL_PATH}></path>
+      <path class="site-logo__letters" fill-rule="evenodd" d={LETTERS_PATH}></path>
+    </svg>
+  </a>
+</header>
+
+<style>
+  .site-logo {
+    max-width: var(--max-width, 800px);
+    margin: 0 auto;
+    padding: 2rem var(--gutter) 0;
+  }
+
+  .site-logo--overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+  }
+
+  .site-logo__link {
+    display: block;
+    width: fit-content;
+    border-radius: 50%;
+  }
+
+  .site-logo svg {
+    display: block;
+    transition: transform 250ms var(--ease-out);
+  }
+
+  .site-logo__stamp {
+    fill: var(--color-pop);
+  }
+
+  .site-logo__letters {
+    fill: var(--color-bg);
+  }
+
+  .site-logo__link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    /* Un petalo del timbro: 360° / 14 */
+    .site-logo__link:hover svg {
+      transform: rotate(-25.7deg);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .site-logo {
+      padding-top: 1.25rem;
+    }
+  }
+</style>

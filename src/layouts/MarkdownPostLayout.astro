@@ -4,9 +4,10 @@ import '../styles/fonts';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import SiteFooter from '../components/SiteFooter.astro';
+import SiteLogo from '../components/SiteLogo.astro';
 import SocialMeta from '../components/SocialMeta.astro';
 
-const { frontmatter } = Astro.props;
+const { frontmatter, slug } = Astro.props;
 
 const date = new Date(frontmatter.pubDate);
 const formattedDate = date.toLocaleDateString('it-IT', {
@@ -26,13 +27,14 @@ const formattedDate = date.toLocaleDateString('it-IT', {
     <SocialMeta
       title={frontmatter.title}
       description={frontmatter.description}
-      image={frontmatter.image?.ogUrl}
-      imageAlt={frontmatter.image?.alt}
+      image={`/og/posts/${slug}.${frontmatter.image?.ogUrl ? 'jpg' : 'png'}`}
+      imageAlt={(frontmatter.image?.ogUrl && frontmatter.image.alt) || frontmatter.title}
       type="article"
     />
     <link rel="preload" href="/Bajern.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   </head>
   <body>
+    <SiteLogo />
     <div class="post-page">
       <header class="post-header">
         <nav class="breadcrumb" aria-label="Breadcrumb">
