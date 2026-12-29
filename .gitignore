@@ -25,3 +25,8 @@ pnpm-debug.log*
 
 # Claude Code internals
 .claude/
+
+# strumenti per la pila dei libri
+tools/letture/node_modules/
+tools/letture/.venv/
+tools/letture/.art/

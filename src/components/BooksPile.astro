@@ -1,0 +1,73 @@
+---
+// La pila è un render 3D: per cambiare i libri vedi tools/letture/README.md
+import { Image } from 'astro:assets';
+import pila from '../assets/letture/pila.png';
+import books from '../data/books.json';
+
+// Nel JSON l'ordine è dal basso verso l'alto
+const fromTop = [...books].reverse();
+---
+
+<section class="books">
+  <div class="books__header">
+    <div class="books__header-inner">
+      <h2 class="books__heading">Letture</h2>
+      <Image
+        class="books__pile"
+        src={pila}
+        alt=""
+        widths={[400, 720, 1200]}
+        sizes="(max-width: 600px) calc(100vw - 2.5rem), 560px"
+        quality={85}
+      />
+      <ul class="books__list">
+        {fromTop.map((book) => <li>{book.title}, {book.author}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .books {
+    padding: 0 0 var(--section-gap);
+  }
+
+  .books__header {
+    padding: 0 var(--gutter);
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .books__header-inner {
+    border-top: 1px solid var(--color-border);
+    padding: 3rem 0 0;
+  }
+
+  .books__heading {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 400;
+  }
+
+  @media (max-width: 640px) {
+    .books__heading {
+      font-size: var(--text-2xl);
+    }
+  }
+
+  .books__pile {
+    width: min(100%, 560px);
+    height: auto;
+    margin: 1.5rem auto 0;
+  }
+
+  /* I titoli sono dentro l'immagine: l'elenco serve a screen reader e motori di ricerca */
+  .books__list {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
