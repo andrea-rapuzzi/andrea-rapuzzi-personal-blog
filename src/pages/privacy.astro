@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HomeMark from '../components/HomeMark.astro';
 
 const updated = new Date('2026-12-11').toLocaleDateString('it-IT', {
   day: 'numeric',
@@ -16,7 +17,7 @@ const updated = new Date('2026-12-11').toLocaleDateString('it-IT', {
     <header class="legal__header">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol class="breadcrumb__list">
-          <li class="breadcrumb__item"><a href="/" class="breadcrumb__link">Home</a></li>
+          <li class="breadcrumb__item"><HomeMark /></li>
           <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Privacy</li>
         </ol>
       </nav>

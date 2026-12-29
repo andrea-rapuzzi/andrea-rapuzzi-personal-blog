@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import HeroSection from '../components/HeroSection.astro';
+import HomeMark from '../components/HomeMark.astro';
 import PostList from '../components/PostList.astro';
 
 const allPosts = await getCollection('posts');
@@ -26,12 +27,14 @@ const allTags = [...new Set(posts.flatMap((p) => p.tags))].sort();
 <Layout
   title="Blog — Andrea Rapuzzi"
   description="Appunti e riflessioni di Andrea Rapuzzi su lavoro, tecnologia, AI e progetti personali."
+  image="/og/blog.png"
+  imageAlt="Blog di Andrea Rapuzzi"
 >
   <main>
     <div class="blog-hero-wrap">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol class="breadcrumb__list">
-          <li class="breadcrumb__item"><a href="/" class="breadcrumb__link">Home</a></li>
+          <li class="breadcrumb__item"><HomeMark /></li>
           <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Blog</li>
         </ol>
       </nav>

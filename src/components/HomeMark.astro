@@ -1,0 +1,49 @@
+---
+// Monogramma con link alla home: nelle breadcrumb prende il posto della
+// voce "Home". Le misure sono in em, quindi segue il testo intorno.
+import { MONOGRAM_WIDTH, MONOGRAM_HEIGHT, MONOGRAM_PATH } from '../lib/monogram';
+---
+
+<a href="/" class="home-mark" aria-label="Home">
+  <svg viewBox={`0 0 ${MONOGRAM_WIDTH} ${MONOGRAM_HEIGHT}`} aria-hidden="true">
+    <path d={MONOGRAM_PATH}></path>
+  </svg>
+</a>
+
+<style>
+  .home-mark {
+    position: relative;
+    display: block;
+    width: fit-content;
+    color: var(--color-muted);
+    transition: color 0.2s;
+  }
+
+  /* Il segno è piccolo: l'area da toccare resta di circa 44px */
+  .home-mark::after {
+    content: '';
+    position: absolute;
+    inset: -1rem -0.5rem -1rem -1rem;
+  }
+
+  /* Alto quanto le maiuscole di Inter (0.73em) più 0.05em sopra e sotto:
+     le punte gotiche devono sporgere un filo per sembrare in linea.
+     Il margine negativo compensa il vuoto sotto la bandiera della r. */
+  .home-mark svg {
+    display: block;
+    height: 0.83em;
+    margin-right: -0.1em;
+    overflow: visible; /* altezza frazionaria: senza, le punte si tagliano */
+    width: auto;
+    fill: currentColor;
+  }
+
+  .home-mark:hover {
+    color: var(--color-ink);
+  }
+
+  .home-mark:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+</style>

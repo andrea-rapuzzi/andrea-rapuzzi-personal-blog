@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import HeroSection from "../components/HeroSection.astro";
+import HomeMark from "../components/HomeMark.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Gallery from "../components/Gallery.astro";
 import { projects } from "../data/portfolio";
@@ -9,18 +10,15 @@ import { projects } from "../data/portfolio";
 <Layout
   title="Portfolio — Andrea Rapuzzi"
   description="I side project di Andrea Rapuzzi."
-  image="/images/og/portfolio.png"
+  image="/og/portfolio.png"
   imageAlt="Andrea Rapuzzi — Portfolio progetti"
-  imageWidth={1280}
 >
   <main>
     <div class="wrap wrap--top">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol class="breadcrumb__list">
           <li class="breadcrumb__item">
-            <a href="/" class="breadcrumb__link">
-              Home
-            </a>
+            <HomeMark />
           </li>
           <li
             class="breadcrumb__item breadcrumb__item--current"

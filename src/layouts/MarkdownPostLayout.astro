@@ -4,9 +4,10 @@ import '../styles/fonts';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import SiteFooter from '../components/SiteFooter.astro';
+import HomeMark from '../components/HomeMark.astro';
 import SocialMeta from '../components/SocialMeta.astro';
 
-const { frontmatter } = Astro.props;
+const { frontmatter, slug } = Astro.props;
 
 const date = new Date(frontmatter.pubDate);
 const formattedDate = date.toLocaleDateString('it-IT', {
@@ -26,8 +27,8 @@ const formattedDate = date.toLocaleDateString('it-IT', {
     <SocialMeta
       title={frontmatter.title}
       description={frontmatter.description}
-      image={frontmatter.image?.ogUrl}
-      imageAlt={frontmatter.image?.alt}
+      image={frontmatter.image?.ogUrl || `/og/posts/${slug}.png`}
+      imageAlt={(frontmatter.image?.ogUrl && frontmatter.image.alt) || frontmatter.title}
       type="article"
     />
     <link rel="preload" href="/Bajern.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
@@ -37,7 +38,7 @@ const formattedDate = date.toLocaleDateString('it-IT', {
       <header class="post-header">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol class="breadcrumb__list">
-            <li class="breadcrumb__item"><a href="/" class="breadcrumb__link">Home</a></li>
+            <li class="breadcrumb__item"><HomeMark /></li>
             <li class="breadcrumb__item"><a href="/blog" class="breadcrumb__link">Blog</a></li>
             <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">{frontmatter.title}</li>
           </ol>
