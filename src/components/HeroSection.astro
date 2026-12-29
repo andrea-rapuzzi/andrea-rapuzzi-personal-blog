@@ -6,7 +6,7 @@ interface Props {
   cta?: { label: string; href: string } | null;
   secondaryCta?: { label: string; href: string } | null;
   topPadding?: string;
-  /** Alta quanto lo schermo, con i bottoni in fondo */
+  /** Alta quasi quanto lo schermo, con il testo in fondo */
   fullHeight?: boolean;
 }
 
@@ -169,29 +169,17 @@ const {
     user-select: none;
   }
 
-  /* A tutta altezza: titolo e testo restano in alto, allineati alle altre pagine,
-     i bottoni scendono in fondo. svh = altezza con le barre di Safari aperte:
-     i bottoni si vedono subito e nulla salta scorrendo. */
+  /* Quasi a tutto schermo, testo e bottoni in fondo: sotto spunta il titolo
+     della sezione successiva (--hero-peek). svh = altezza con le barre di
+     Safari aperte, così nulla salta scorrendo. */
   .hero--full {
+    --hero-peek: 7rem;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    min-height: 100svh;
+    justify-content: flex-end;
+    min-height: calc(100vh - var(--hero-peek));
+    min-height: calc(100svh - var(--hero-peek));
     padding-bottom: 3rem;
-  }
-
-  .hero--full .hero__inner {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hero--full .hero__bio {
-    margin-bottom: 2.5rem;
-  }
-
-  .hero--full .hero__footer {
-    margin-top: auto;
   }
 
   @media (max-width: 640px) {
