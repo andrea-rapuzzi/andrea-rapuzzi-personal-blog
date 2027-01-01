@@ -17,13 +17,18 @@ const {
 const description = rawDescription || 'Il sito personale di Andrea Rapuzzi: articoli, libri e side project.';
 const image = new URL(rawImage || '/og/home.png', Astro.site);
 const imageAlt = (rawImage && rawImageAlt) || 'Andrea Rapuzzi — Consumer Experience Manager @Nestlé Waters';
+// Safari tiene in memoria le icone a lungo: quando cambiano, aumentare il
+// numero, così l'indirizzo è nuovo e il browser le riscarica.
+const ICON_VERSION = 2;
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <meta name="description" content={description} />
 <link rel="canonical" href={url} />
 <link rel="alternate" type="application/rss+xml" title="Andrea Rapuzzi" href="/rss.xml" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href={`/favicon.ico?v=${ICON_VERSION}`} sizes="32x32" />
+<link rel="icon" type="image/svg+xml" href={`/favicon.svg?v=${ICON_VERSION}`} />
+<link rel="apple-touch-icon" href={`/apple-touch-icon.png?v=${ICON_VERSION}`} />
 
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content="Andrea Rapuzzi" />
